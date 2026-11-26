@@ -61,28 +61,63 @@ export class LdInput extends LdElement {
   /** 是否 hover（用于控制清空图标显示） */
   @state() private hovered = false;
 
+  /** 记录初始值，供原生 form.reset() 复原 */
+  private defaultValue = '';
+
+  /** 上一次已派发的值，用于避免 Enter 与原生 change 重复派发同一个值 */
+  private lastEmitted: string | null = null;
+
+  connectedCallback(): void {
+    super.connectedCallback();
+    this.defaultValue = this.value;
+    this.closest('form')?.addEventListener('reset', this.onFormReset);
+  }
+
+  disconnectedCallback(): void {
+    this.closest('form')?.removeEventListener('reset', this.onFormReset);
+    super.disconnectedCallback();
+  }
+
+  /** 原生重置后把受控值同步回默认值，否则 live() 会把旧值写回输入框 */
+  private onFormReset = () => {
+    this.lastEmitted = null;
+    this.value = this.defaultValue;
+  };
+
   protected get inputType(): string {
     return this.type;
   }
 
   protected onInput(e: Event) {
     const input = e.target as HTMLInputElement;
+    // 用户又改了内容：解除上一次派发记录，下一次提交应当正常触发
+    this.lastEmitted = null;
     this.value = input.value;
     this.emit('ld-input', { value: this.value });
   }
 
   private onChange() {
-    this.emit('ld-change', { value: this.value });
+    // 与上一次已经派发过的值相同就不再重复：Enter 提交后失焦、或
+    // Enter 紧跟一次原生 change，都会走到这里
+    if (this.lastEmitted === this.value) return;
+    this.emitChange();
   }
 
   private onKeydown(e: KeyboardEvent) {
-    if (e.key === 'Enter') {
-      this.emit('ld-change', { value: this.value });
-    }
+    // 中文等输入法在组合态下按 Enter 是"确认候选词"，不是提交
+    if (e.key !== 'Enter' || e.isComposing || e.keyCode === 229) return;
+    if (this.lastEmitted === this.value) return;
+    this.emitChange();
+  }
+
+  private emitChange() {
+    this.lastEmitted = this.value;
+    this.emit('ld-change', { value: this.value });
   }
 
   protected onClear(e: Event) {
     e.stopPropagation();
+    this.lastEmitted = null;
     this.value = '';
     this.emit('ld-clear');
     this.emit('ld-input', { value: '' });

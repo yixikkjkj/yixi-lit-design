@@ -52,6 +52,28 @@ export class LdTextarea extends LdElement {
 
   @query('.ld-textarea__inner') private inner?: HTMLTextAreaElement;
 
+  /** 记录初始值，供原生 form.reset() 复原 */
+  private defaultValue = '';
+
+  /** 上一次已派发的值，避免 Enter 与原生 change 重复派发同一个值 */
+  private lastEmitted: string | null = null;
+
+  connectedCallback(): void {
+    super.connectedCallback();
+    this.defaultValue = this.value;
+    this.closest('form')?.addEventListener('reset', this.onFormReset);
+  }
+
+  disconnectedCallback(): void {
+    this.closest('form')?.removeEventListener('reset', this.onFormReset);
+    super.disconnectedCallback();
+  }
+
+  private onFormReset = () => {
+    this.lastEmitted = null;
+    this.value = this.defaultValue;
+  };
+
   updated(changed: Map<string, unknown>) {
     if (this.inner && (changed.has('value') || changed.has('autosize')) && this.autosize) {
       this.applyAutosize();
@@ -67,12 +89,28 @@ export class LdTextarea extends LdElement {
 
   private onInput(e: Event) {
     const inner = e.target as HTMLTextAreaElement;
+    this.lastEmitted = null;
     this.value = inner.value;
     if (this.autosize) this.applyAutosize();
     this.emit('ld-input', { value: this.value });
   }
 
   private onChange() {
+    if (this.lastEmitted === this.value) return;
+    this.emitChange();
+  }
+
+  private onKeydown(e: KeyboardEvent) {
+    // 组合态下的 Enter 用于确认候选词，不应当作提交
+    if (e.key !== 'Enter' || e.isComposing || e.keyCode === 229) return;
+    // Shift+Enter 是换行，不提交
+    if (e.shiftKey) return;
+    if (this.lastEmitted === this.value) return;
+    this.emitChange();
+  }
+
+  private emitChange() {
+    this.lastEmitted = this.value;
     this.emit('ld-change', { value: this.value });
   }
 
@@ -108,6 +146,7 @@ export class LdTextarea extends LdElement {
             style="resize:${this.autosize ? 'none' : this.resize}"
             @input=${this.onInput}
             @change=${this.onChange}
+            @keydown=${this.onKeydown}
           ></textarea>
         </div>
         <div class="ld-textarea__footer" ?hidden=${!showFooter}>

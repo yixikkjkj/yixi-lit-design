@@ -14,9 +14,12 @@
 - **深色模式**：令牌通过 `[data-ld-theme='dark']` 切换，组件不需要任何额外代码即可适配。若组件内出现无法用令牌表达的颜色（如半透明叠加），需在两套主题块中分别给出。
 - **插槽机制**：Light DOM 下浏览器不会投影 `<slot>`，基类做了三件事来补齐：
   - 首次渲染前记录使用方写在宿主体内的子节点，渲染后把它们搬进模板里对应的 `<slot>`。`slot` 的默认样式是 `display: contents`，所以搬进去的渲染位置就等于插槽位置，模板照常写 `<slot></slot>` / `<slot name="header"></slot>` 即可。
-  - 判断插槽有没有内容用基类方法 `this.slotHasContent(name?)` / `this.slotText(name?)`，它们读的是使用方写的原始节点，**首次渲染前就是准确的**；不要再用 `slot.assignedNodes()`、`@slotchange` 或 `::slotted()`，这三者在 Light DOM 下全部失效。
-  - 需要依据插槽内容派生状态的组件，覆写基类的 `slottedContentChanged()`。它会在首次渲染**之前**调用，因此状态能直接反映在第一次输出里；在里面赋值 `@state` 不会额外触发一轮渲染。
+  - **内容集合是活的**：渲染后往宿主追加节点（`append` / 框架 setState）、删除节点、后加 `slot="xxx"` 都会被 `MutationObserver` 跟踪。使用方删掉的节点不会被基类复活；具名插槽的新增/移除会重新触发 `slottedContentChanged()`。
+  - 判断插槽有没有内容用基类方法 `this.slotHasContent(name?)` / `this.slotText(name?)`，它们读的是这份活内容集合，**首次渲染前就是准确的**；不要再用 `slot.assignedNodes()`、`@slotchange` 或 `::slotted()`，这三者在 Light DOM 下全部失效。
+  - 需要依据插槽内容派生状态的组件，覆写基类的 `slottedContentChanged()`。它会在每次内容变化后的渲染**之前**调用，因此状态能直接反映在输出里；在里面赋值 `@state` 不会额外触发一轮渲染。
   - 因为内容会被搬进插槽，宿主与内容之间多了一层 `<slot>`，CSS 里请用后代选择器（`.ld-steps--horizontal ld-step`）而不是直接子选择器（`.ld-steps--horizontal > ld-step`）。
+  - **不要缓存依赖兄弟顺序的信息**（如“我是第几项”）。节点会被搬进插槽，缓存会在搬移和列表变化后过期；应在使用时按当前顺序实时计算，参见 `LdCollapseItem.effectiveName`。
+
 - 组件标签名：`ld-` 前缀小写短横线命名（如 `ld-date-picker`）。
 - 注册方式：`index.ts` 仅导出组件类 / API，不在模块顶层注册。`register.ts` 导出 `registerXxx()`，在函数内部调用 `define('ld-xxx', LdXxx)`（来自 `src/base.ts`，幂等），并先调用内部依赖组件的注册函数。组合组件在同一注册函数内注册全部相关标签。
 - 按需入口：`auto.ts` 导入 `style.css`、调用 `registerXxx()`，并重新导出组件类 / API 和注册函数。`style.css` 导入公共样式、内部依赖组件的样式及本组件样式。主入口 `src/index.ts` 只导出 `index.ts` 和 `register.ts`；全量入口 `src/all.ts` 导入每个组件的 `auto.ts`。

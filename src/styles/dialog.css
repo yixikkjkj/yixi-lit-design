@@ -37,14 +37,22 @@
     opacity: 0;
     transform: translate(-50%, -50%) scale(0.96);
     pointer-events: none;
+    /* 关闭态整体不可见、不可聚焦：只靠 opacity 隐藏时内部控件仍在 Tab 序列里 */
+    visibility: hidden;
     transition:
       opacity var(--ld-duration-normal) var(--ld-ease),
-      transform var(--ld-duration-normal) var(--ld-ease);
+      transform var(--ld-duration-normal) var(--ld-ease),
+      visibility 0s linear var(--ld-duration-normal);
   }
   .ld-dialog__panel.is-open {
     opacity: 1;
     transform: translate(-50%, -50%) scale(1);
     pointer-events: auto;
+    visibility: visible;
+    transition:
+      opacity var(--ld-duration-normal) var(--ld-ease),
+      transform var(--ld-duration-normal) var(--ld-ease),
+      visibility 0s linear 0s;
   }
 
   /* 头部 */
@@ -86,15 +94,27 @@
     flex-shrink: 0;
     align-items: center;
     justify-content: center;
+    box-sizing: border-box;
     width: var(--ld-size-8);
     height: var(--ld-size-8);
+    /* 原生 button：清掉 UA 默认的边框/底色/内边距/字体 */
+    margin: 0;
+    padding: 0;
+    font-family: inherit;
     font-size: var(--ld-font-size-title-medium);
+    line-height: 1;
     color: var(--ld-text-color-secondary);
+    background: transparent;
+    border: 0;
     border-radius: var(--ld-radius-default);
     cursor: pointer;
     transition:
       color var(--ld-duration-fast) var(--ld-ease),
       background-color var(--ld-duration-fast) var(--ld-ease);
+  }
+  .ld-dialog__close:focus-visible {
+    outline: 2px solid var(--ld-brand-color);
+    outline-offset: 2px;
   }
   .ld-dialog__close:hover {
     color: var(--ld-text-color-primary);

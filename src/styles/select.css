@@ -13,7 +13,10 @@
     width: 100%;
     height: var(--ld-height-m);
     padding: 0 var(--ld-space-s);
+    /* 触发区是原生 button：重置 UA 样式，保留可聚焦与键盘行为 */
+    font-family: inherit;
     font-size: var(--ld-font-size-m);
+    text-align: left;
     line-height: var(--ld-line-height-body-medium);
     background: var(--ld-bg-color-container);
     border: 1px solid var(--ld-border-level-2-color);
@@ -25,6 +28,11 @@
   }
   .ld-select__trigger:hover {
     border-color: var(--ld-border-color-hover);
+  }
+  .ld-select__trigger:focus-visible {
+    border-color: var(--ld-brand-color);
+    outline: 2px solid var(--ld-brand-color);
+    outline-offset: 1px;
   }
   .ld-select.is-open .ld-select__trigger {
     border-color: var(--ld-brand-color);
@@ -145,3 +153,4 @@
     white-space: nowrap;
   }
 }
+

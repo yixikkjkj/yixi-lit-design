@@ -12,3 +12,5 @@ npm-audit-cache/
 
 # npm pack 产物
 *.tgz
+
+my/

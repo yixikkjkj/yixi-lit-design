@@ -27,7 +27,11 @@
     background: var(--ld-bg-container);
     box-shadow: var(--ld-shadow-l);
     z-index: calc(var(--ld-z-drawer) + 1);
-    transition: transform var(--ld-duration-normal) var(--ld-ease);
+    /* 关闭态整体不可见、不可聚焦：平移到屏幕外不代表键盘不可达 */
+    visibility: hidden;
+    transition:
+      transform var(--ld-duration-normal) var(--ld-ease),
+      visibility 0s linear var(--ld-duration-normal);
   }
   .ld-drawer__panel--right {
     right: 0;
@@ -39,6 +43,10 @@
   }
   .ld-drawer__panel.is-open {
     transform: translateX(0);
+    visibility: visible;
+    transition:
+      transform var(--ld-duration-normal) var(--ld-ease),
+      visibility 0s linear 0s;
   }
 
   .ld-drawer__header {
@@ -58,15 +66,34 @@
 
   .ld-drawer__close {
     display: inline-flex;
+    flex-shrink: 0;
     align-items: center;
     justify-content: center;
+    box-sizing: border-box;
+    width: var(--ld-size-8);
+    height: var(--ld-size-8);
+    /* 原生 button：清掉 UA 默认的边框/底色/内边距/字体 */
+    margin: 0;
+    padding: 0;
+    font-family: inherit;
     font-size: var(--ld-font-size-l);
+    line-height: 1;
     color: var(--ld-text-secondary);
+    background: transparent;
+    border: 0;
+    border-radius: var(--ld-radius-default);
     cursor: pointer;
-    transition: color var(--ld-duration-fast) var(--ld-ease);
+    transition:
+      color var(--ld-duration-fast) var(--ld-ease),
+      background-color var(--ld-duration-fast) var(--ld-ease);
   }
   .ld-drawer__close:hover {
     color: var(--ld-text-primary);
+    background: var(--ld-bg-color-container-hover);
+  }
+  .ld-drawer__close:focus-visible {
+    outline: 2px solid var(--ld-brand-color);
+    outline-offset: 2px;
   }
 
   .ld-drawer__body {

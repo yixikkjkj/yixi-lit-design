@@ -63,6 +63,8 @@
     "test:native-props": "node scripts/test-native-props.mjs",
     "test:formatter-lsp": "node scripts/test-formatter-lsp.mjs",
     "test:cascade-layers": "node scripts/test-cascade-layers.mjs",
+    "cdp": "node scripts/cdp.mjs",
+    "cdp:serve": "node scripts/cdp-serve.mjs",
     "prepack": "npm run build",
     "prepublishOnly": "npm run typecheck && npm run lint"
   },

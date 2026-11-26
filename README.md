@@ -130,6 +130,57 @@ Object.assign(input, { name: 'email', type: 'email', required: true, autocomplet
 input.addEventListener('ld-input', (event) => console.log(event.detail.value));
 ```
 
+### 表单与键盘
+
+`ld-input` / `ld-textarea` / `ld-checkbox` / `ld-checkbox-group` / `ld-radio` / `ld-radio-group` /
+`ld-switch` / `ld-select` / `ld-date-picker` 都参与原生 `<form>`：设置 `name` 后即可被 `FormData`
+收集，支持 `required`、`form.reset()` 与浏览器原生校验。Checkbox / Radio 内部是真正的
+`<input type="checkbox">` / `<input type="radio">`，因此 Space 切换、方向键在组内移动、
+label 点击、`:checked` 都直接可用。
+
+```html
+<form id="profile">
+  <ld-input name="nickname" required></ld-input>
+  <ld-checkbox name="agree" value="yes">同意条款</ld-checkbox>
+  <ld-radio-group name="plan" value="pro">
+    <ld-radio value="free">免费</ld-radio>
+    <ld-radio value="pro">专业</ld-radio>
+  </ld-radio-group>
+  <ld-switch name="notify" checked></ld-switch>
+  <ld-select name="city"><ld-option value="bj" label="北京"></ld-option></ld-select>
+</form>
+```
+
+```js
+const data = Object.fromEntries(new FormData(document.querySelector('#profile')))
+// { nickname: '...', agree: 'yes', plan: 'pro', notify: 'on', city: 'bj' }
+```
+
+键盘：`ld-select` 触发器是原生 `<button>`，Enter / Space / 方向键展开，方向键移动，Esc 收起；
+`ld-tabs` 用 roving tabindex，Tab 只停在激活页签，左右方向键切换、Home/End 跳首尾；
+`ld-tooltip` 在键盘聚焦触发元素时同样显示，并通过 `aria-describedby` 关联。
+
+`ld-dialog` / `ld-drawer` 打开时锁定背景滚动、把焦点移入面板、约束 Tab 在内部循环，
+关闭后还原到打开前的元素。多层弹层同时打开时，ESC 只关闭最上层，滚动锁在最后一层关闭时才释放。
+
+### 布尔属性的两种关闭方式
+
+布尔属性遵循 HTML 语义：**属性只要出现就是 `true`**，写 `mask="false"` 仍然是 `true`。
+要关闭默认开启的布尔项，必须用 JS 赋 property：
+
+```html
+<!-- 无效：遮罩依然显示 -->
+<ld-dialog open mask="false"></ld-dialog>
+
+<!-- 正确 -->
+<ld-dialog open></ld-dialog>
+<script>
+  document.querySelector('ld-dialog').mask = false
+</script>
+```
+
+在框架里用 property 绑定即可（Vue 用 `:mask="false"`，React 用 `mask={false}`，Lit 用 `.mask=${false}`）。
+
 ### 日期与日期区间
 
 日期选择器支持单日和双月区间模式：
