@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
@@ -7,14 +7,19 @@
     <link rel="stylesheet" href="../dist/browser/index.css" />
     <script type="module" src="../dist/browser/index.js"></script>
     <style>
-      * { box-sizing: border-box; }
+      * {
+        box-sizing: border-box;
+      }
       body {
         margin: 0;
         font-family: var(--ld-font-family);
         color: var(--ld-text-primary);
         background: var(--ld-bg-container);
       }
-      .layout { display: flex; min-height: 100vh; }
+      .layout {
+        display: flex;
+        min-height: 100vh;
+      }
       .sidebar {
         width: 220px;
         flex-shrink: 0;
@@ -25,8 +30,17 @@
         height: 100vh;
         overflow-y: auto;
       }
-      .sidebar h1 { font-size: 16px; padding: 0 24px 16px; margin: 0; border-bottom: 1px solid var(--ld-border-color-light); }
-      .sidebar .group { padding: 12px 24px 4px; font-size: 12px; color: var(--ld-text-secondary); }
+      .sidebar h1 {
+        font-size: 16px;
+        padding: 0 24px 16px;
+        margin: 0;
+        border-bottom: 1px solid var(--ld-border-color-light);
+      }
+      .sidebar .group {
+        padding: 12px 24px 4px;
+        font-size: 12px;
+        color: var(--ld-text-secondary);
+      }
       .sidebar a {
         display: block;
         padding: 6px 24px;
@@ -34,11 +48,28 @@
         text-decoration: none;
         font-size: 14px;
       }
-      .sidebar a:hover { color: var(--ld-color-primary); background: var(--ld-color-primary-light); }
-      .main { flex: 1; padding: 32px 48px 120px; max-width: 960px; }
-      h2 { font-size: 22px; margin: 48px 0 8px; scroll-margin-top: 24px; }
-      h3 { font-size: 16px; margin: 24px 0 8px; }
-      .desc { color: var(--ld-text-regular); margin: 0 0 16px; }
+      .sidebar a:hover {
+        color: var(--ld-color-primary);
+        background: var(--ld-color-primary-light);
+      }
+      .main {
+        flex: 1;
+        padding: 32px 48px 120px;
+        max-width: 960px;
+      }
+      h2 {
+        font-size: 22px;
+        margin: 48px 0 8px;
+        scroll-margin-top: 24px;
+      }
+      h3 {
+        font-size: 16px;
+        margin: 24px 0 8px;
+      }
+      .desc {
+        color: var(--ld-text-regular);
+        margin: 0 0 16px;
+      }
       .demo {
         border: 1px solid var(--ld-border-color-light);
         border-radius: var(--ld-radius-m);
@@ -49,7 +80,10 @@
         align-items: center;
         margin-bottom: 12px;
       }
-      .demo.column { flex-direction: column; align-items: stretch; }
+      .demo.column {
+        flex-direction: column;
+        align-items: stretch;
+      }
       pre {
         background: var(--ld-bg-fill);
         border-radius: var(--ld-radius-m);
@@ -58,12 +92,35 @@
         font-size: 13px;
         line-height: 1.6;
       }
-      code { font-family: 'SF Mono', Consolas, monospace; }
-      p code, td code { background: var(--ld-bg-fill); padding: 1px 6px; border-radius: 3px; font-size: 13px; }
-      table { border-collapse: collapse; width: 100%; margin: 12px 0 24px; font-size: 13px; }
-      th, td { border: 1px solid var(--ld-border-color-light); padding: 8px 12px; text-align: left; }
-      th { background: var(--ld-bg-fill); font-weight: 600; }
-      .w-240 { width: 240px; }
+      code {
+        font-family: 'SF Mono', Consolas, monospace;
+      }
+      p code,
+      td code {
+        background: var(--ld-bg-fill);
+        padding: 1px 6px;
+        border-radius: 3px;
+        font-size: 13px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        margin: 12px 0 24px;
+        font-size: 13px;
+      }
+      th,
+      td {
+        border: 1px solid var(--ld-border-color-light);
+        padding: 8px 12px;
+        text-align: left;
+      }
+      th {
+        background: var(--ld-bg-fill);
+        font-weight: 600;
+      }
+      .w-240 {
+        width: 240px;
+      }
     </style>
   </head>
   <body>
@@ -110,23 +167,44 @@
 
       <main class="main">
         <h2 style="margin-top: 0">快速开始</h2>
-        <p class="desc">组件基于 Web Components（Lit 3 + Light DOM），样式为全局 CSS，按需覆盖 CSS 变量即可定制主题。</p>
+        <p class="desc">
+          组件基于 Web Components（Lit 3 + Light DOM），样式为全局 CSS，按需覆盖 CSS
+          变量即可定制主题。
+        </p>
         <p class="desc">使用构建工具时推荐按需导入，自动加载组件、内部依赖与样式：</p>
         <pre><code>import 'yixi-lit-design/components/button';
 import { message } from 'yixi-lit-design/components/message';</code></pre>
-        <p class="desc">也可从无自动注册、无 CSS 的主入口导入注册函数，生产构建会 tree shake 未使用组件：</p>
+        <p class="desc">
+          也可从无自动注册、无 CSS 的主入口导入注册函数，生产构建会 tree shake 未使用组件：
+        </p>
         <pre><code>import { registerButton } from 'yixi-lit-design';
 import 'yixi-lit-design/styles/button.css';
 registerButton();</code></pre>
-        <p class="desc">图标无需额外样式：内联 SVG 渲染，系统图标随包内联，其他图标按需加载单个 SVG（默认走 Remix Icon / Iconify CDN），可用 <code>registerIconLibrary</code> 自托管。旧的 <code>styles/icons.css</code> 仅存量 <code>&lt;i class="ri-..."&gt;</code> 代码需要。</p>
-        <p class="desc">所有样式都包在 CSS 层叠层里，层序固定为 <code>ld-tokens &lt; ld-base &lt; ld-components</code>：按需引入多个组件时结果与 import 顺序无关，自己的样式不写 <code>!important</code> 也能覆盖库样式。</p>
+        <p class="desc">
+          图标无需额外样式：内联 SVG 渲染，系统图标随包内联，其他图标按需加载单个 SVG（默认走 Remix
+          Icon / Iconify CDN），可用 <code>registerIconLibrary</code> 自托管。旧的
+          <code>styles/icons.css</code> 仅存量 <code>&lt;i class="ri-..."&gt;</code> 代码需要。
+        </p>
+        <p class="desc">
+          所有样式都包在 CSS 层叠层里，层序固定为
+          <code>ld-tokens &lt; ld-base &lt; ld-components</code>：按需引入多个组件时结果与 import
+          顺序无关，自己的样式不写 <code>!important</code> 也能覆盖库样式。
+        </p>
         <p class="desc">无构建工具时使用全量浏览器包（本演示页使用此方式）：</p>
         <pre><code>&lt;link rel="stylesheet" href="dist/browser/index.css" /&gt;
 &lt;script type="module" src="dist/browser/index.js"&gt;&lt;/script&gt;
 
 &lt;ld-button variant="primary"&gt;按钮&lt;/ld-button&gt;</code></pre>
-        <p class="desc">事件统一以 <code>ld-</code> 开头（如 <code>ld-change</code>），通过 <code>addEventListener</code> 监听，detail 携带数据。主题变量见 <code>src/styles/tokens.css</code>。</p>
-        <p class="desc">插槽按 Shadow DOM 的习惯书写。组件用 Light DOM 渲染，浏览器不会自动投影 <code>&lt;slot&gt;</code>，基类会在渲染后把内容搬进模板里对应的插槽，具名插槽写 <code>slot="名称"</code> 即可。</p>
+        <p class="desc">
+          事件统一以 <code>ld-</code> 开头（如 <code>ld-change</code>），通过
+          <code>addEventListener</code> 监听，detail 携带数据。主题变量见
+          <code>src/styles/tokens.css</code>。
+        </p>
+        <p class="desc">
+          插槽按 Shadow DOM 的习惯书写。组件用 Light DOM 渲染，浏览器不会自动投影
+          <code>&lt;slot&gt;</code>，基类会在渲染后把内容搬进模板里对应的插槽，具名插槽写
+          <code>slot="名称"</code> 即可。
+        </p>
         <pre><code>&lt;ld-dialog title="标题"&gt;
   &lt;p&gt;正文&lt;/p&gt;
   &lt;div slot="footer"&gt;&lt;ld-button variant="primary"&gt;确定&lt;/ld-button&gt;&lt;/div&gt;
@@ -134,7 +212,13 @@ registerButton();</code></pre>
 
         <!-- ============ Icon ============ -->
         <h2 id="icon">Icon 图标</h2>
-        <p class="desc">内联 SVG 渲染，name 填图标名（不带 ri- 前缀），完整图标列表见 remixicon.com。组件内部依赖的图标已内联零请求，其余图标按需加载；自托管用 <code>registerIconLibrary('remix', { resolver: name =&gt; '/icons/' + name + '.svg' })</code>。</p>
+        <p class="desc">
+          内联 SVG 渲染，name 填图标名（不带 ri- 前缀），完整图标列表见
+          remixicon.com。组件内部依赖的图标已内联零请求，其余图标按需加载；自托管用
+          <code
+            >registerIconLibrary('remix', { resolver: name =&gt; '/icons/' + name + '.svg' })</code
+          >。
+        </p>
         <div class="demo">
           <ld-icon name="search-line"></ld-icon>
           <ld-icon name="heart-line" size="20" color="#d54941"></ld-icon>
@@ -143,15 +227,47 @@ registerButton();</code></pre>
         <pre><code>&lt;ld-icon name="search-line"&gt;&lt;/ld-icon&gt;
 &lt;ld-icon name="heart-line" size="20" color="#d54941"&gt;&lt;/ld-icon&gt;</code></pre>
         <table>
-          <tr><th>属性</th><th>类型</th><th>默认值</th><th>说明</th></tr>
-          <tr><td>name</td><td>string</td><td>''</td><td>图标名称（Remix Icon，不带 ri- 前缀）</td></tr>
-          <tr><td>size</td><td>string</td><td>''</td><td>尺寸，纯数字自动补 px，默认继承字体大小</td></tr>
-          <tr><td>color</td><td>string</td><td>''</td><td>颜色，默认继承文本颜色</td></tr>
-          <tr><td>library</td><td>string</td><td>''</td><td>图标库名；空=系统内联优先、回落 remix，'system' 仅内联，其他=对应 registerIconLibrary 注册的库</td></tr>
+          <tr>
+            <th>属性</th>
+            <th>类型</th>
+            <th>默认值</th>
+            <th>说明</th>
+          </tr>
+          <tr>
+            <td>name</td>
+            <td>string</td>
+            <td>''</td>
+            <td>图标名称（Remix Icon，不带 ri- 前缀）</td>
+          </tr>
+          <tr>
+            <td>size</td>
+            <td>string</td>
+            <td>''</td>
+            <td>尺寸，纯数字自动补 px，默认继承字体大小</td>
+          </tr>
+          <tr>
+            <td>color</td>
+            <td>string</td>
+            <td>''</td>
+            <td>颜色，默认继承文本颜色</td>
+          </tr>
+          <tr>
+            <td>library</td>
+            <td>string</td>
+            <td>''</td>
+            <td>
+              图标库名；空=系统内联优先、回落 remix，'system' 仅内联，其他=对应 registerIconLibrary
+              注册的库
+            </td>
+          </tr>
         </table>
 
-        <p class="desc">Lit 批量属性绑定可使用本库 spread 指令，写法为 <code>html`&lt;ld-button ${spread(props)}&gt;保存&lt;/ld-button&gt;`</code>。它作用于宿主元素；内部原生控件仅透传文档列出的属性。完整绑定规则见 README。</p>
-<!-- ============ Button ============ -->
+        <p class="desc">
+          Lit 批量属性绑定可使用本库 spread 指令，写法为
+          <code>html`&lt;ld-button ${spread(props)}&gt;保存&lt;/ld-button&gt;`</code
+          >。它作用于宿主元素；内部原生控件仅透传文档列出的属性。完整绑定规则见 README。
+        </p>
+        <!-- ============ Button ============ -->
         <h2 id="button">Button 按钮</h2>
         <div class="demo">
           <ld-button variant="primary">主要</ld-button>
@@ -167,28 +283,102 @@ registerButton();</code></pre>
         </div>
         <pre><code>&lt;ld-button variant="primary" icon="search-line"&gt;搜索&lt;/ld-button&gt;</code></pre>
         <table>
-          <tr><th>属性</th><th>类型</th><th>默认值</th><th>说明</th></tr>
-          <tr><td>variant</td><td>'primary' | 'default' | 'dashed' | 'text'</td><td>'default'</td><td>按钮类型</td></tr>
-          <tr><td>size</td><td>'s' | 'm' | 'l'</td><td>'m'</td><td>尺寸</td></tr>
-          <tr><td>shape</td><td>'default' | 'round'</td><td>'default'</td><td>形状</td></tr>
-          <tr><td>icon</td><td>string</td><td>''</td><td>左侧图标名</td></tr>
-          <tr><td>disabled</td><td>boolean</td><td>false</td><td>禁用</td></tr>
-          <tr><td>loading</td><td>boolean</td><td>false</td><td>加载中（点击无效）</td></tr>
-          <tr><td>block</td><td>boolean</td><td>false</td><td>撑满父容器</td></tr>
-          <tr><td>type</td><td>'button' | 'submit' | 'reset'</td><td>'button'</td><td>原生 type</td></tr>
-          <tr><td>name / value / form</td><td>string</td><td>''</td><td>原生表单字段名、提交值、所属表单 ID</td></tr>
-          <tr><td>formaction / formmethod / formenctype / formtarget</td><td>string</td><td>-</td><td>原生提交目标、方法、编码与窗口</td></tr>
-          <tr><td>formnovalidate</td><td>boolean</td><td>false</td><td>该提交按钮跳过原生校验</td></tr>
+          <tr>
+            <th>属性</th>
+            <th>类型</th>
+            <th>默认值</th>
+            <th>说明</th>
+          </tr>
+          <tr>
+            <td>variant</td>
+            <td>'primary' | 'default' | 'dashed' | 'text'</td>
+            <td>'default'</td>
+            <td>按钮类型</td>
+          </tr>
+          <tr>
+            <td>size</td>
+            <td>'s' | 'm' | 'l'</td>
+            <td>'m'</td>
+            <td>尺寸</td>
+          </tr>
+          <tr>
+            <td>shape</td>
+            <td>'default' | 'round'</td>
+            <td>'default'</td>
+            <td>形状</td>
+          </tr>
+          <tr>
+            <td>icon</td>
+            <td>string</td>
+            <td>''</td>
+            <td>左侧图标名</td>
+          </tr>
+          <tr>
+            <td>disabled</td>
+            <td>boolean</td>
+            <td>false</td>
+            <td>禁用</td>
+          </tr>
+          <tr>
+            <td>loading</td>
+            <td>boolean</td>
+            <td>false</td>
+            <td>加载中（点击无效）</td>
+          </tr>
+          <tr>
+            <td>block</td>
+            <td>boolean</td>
+            <td>false</td>
+            <td>撑满父容器</td>
+          </tr>
+          <tr>
+            <td>type</td>
+            <td>'button' | 'submit' | 'reset'</td>
+            <td>'button'</td>
+            <td>原生 type</td>
+          </tr>
+          <tr>
+            <td>name / value / form</td>
+            <td>string</td>
+            <td>''</td>
+            <td>原生表单字段名、提交值、所属表单 ID</td>
+          </tr>
+          <tr>
+            <td>formaction / formmethod / formenctype / formtarget</td>
+            <td>string</td>
+            <td>-</td>
+            <td>原生提交目标、方法、编码与窗口</td>
+          </tr>
+          <tr>
+            <td>formnovalidate</td>
+            <td>boolean</td>
+            <td>false</td>
+            <td>该提交按钮跳过原生校验</td>
+          </tr>
         </table>
         <h3>事件</h3>
         <table>
-          <tr><th>事件</th><th>detail</th><th>说明</th></tr>
-          <tr><td>ld-click</td><td>-</td><td>点击（禁用/加载时不触发）</td></tr>
+          <tr>
+            <th>事件</th>
+            <th>detail</th>
+            <th>说明</th>
+          </tr>
+          <tr>
+            <td>ld-click</td>
+            <td>-</td>
+            <td>点击（禁用/加载时不触发）</td>
+          </tr>
         </table>
         <h3>插槽</h3>
         <table>
-          <tr><th>名称</th><th>说明</th></tr>
-          <tr><td>默认</td><td>按钮内容</td></tr>
+          <tr>
+            <th>名称</th>
+            <th>说明</th>
+          </tr>
+          <tr>
+            <td>默认</td>
+            <td>按钮内容</td>
+          </tr>
         </table>
 
         <!-- ============ Link ============ -->
@@ -200,33 +390,103 @@ registerButton();</code></pre>
           <ld-link disabled>禁用</ld-link>
         </div>
         <table>
-          <tr><th>属性</th><th>类型</th><th>默认值</th><th>说明</th></tr>
-          <tr><td>href</td><td>string</td><td>''</td><td>跳转地址</td></tr>
-          <tr><td>target</td><td>string</td><td>''</td><td>原生 target</td></tr>
-          <tr><td>variant</td><td>'' | 'primary' | 'success' | 'warning' | 'danger'</td><td>''</td><td>类型</td></tr>
-          <tr><td>underline</td><td>'hover' | 'always' | 'never'</td><td>'hover'</td><td>下划线时机</td></tr>
-          <tr><td>disabled</td><td>boolean</td><td>false</td><td>禁用（渲染为 span）</td></tr>
-          <tr><td>icon</td><td>string</td><td>''</td><td>左侧图标名</td></tr>
+          <tr>
+            <th>属性</th>
+            <th>类型</th>
+            <th>默认值</th>
+            <th>说明</th>
+          </tr>
+          <tr>
+            <td>href</td>
+            <td>string</td>
+            <td>''</td>
+            <td>跳转地址</td>
+          </tr>
+          <tr>
+            <td>target</td>
+            <td>string</td>
+            <td>''</td>
+            <td>原生 target</td>
+          </tr>
+          <tr>
+            <td>variant</td>
+            <td>'' | 'primary' | 'success' | 'warning' | 'danger'</td>
+            <td>''</td>
+            <td>类型</td>
+          </tr>
+          <tr>
+            <td>underline</td>
+            <td>'hover' | 'always' | 'never'</td>
+            <td>'hover'</td>
+            <td>下划线时机</td>
+          </tr>
+          <tr>
+            <td>disabled</td>
+            <td>boolean</td>
+            <td>false</td>
+            <td>禁用（渲染为 span）</td>
+          </tr>
+          <tr>
+            <td>icon</td>
+            <td>string</td>
+            <td>''</td>
+            <td>左侧图标名</td>
+          </tr>
         </table>
         <h3>事件</h3>
         <table>
-          <tr><td>ld-click</td><td>-</td><td>点击</td></tr>
+          <tr>
+            <td>ld-click</td>
+            <td>-</td>
+            <td>点击</td>
+          </tr>
         </table>
 
         <!-- ============ BackTop ============ -->
         <h2 id="back-top">BackTop 返回顶部</h2>
-        <p class="desc">页面滚动超过 visibility-height 后出现在右下角，点击平滑回顶。本页右下即可体验。</p>
+        <p class="desc">
+          页面滚动超过 visibility-height 后出现在右下角，点击平滑回顶。本页右下即可体验。
+        </p>
         <pre><code>&lt;ld-back-top visibility-height="300"&gt;&lt;/ld-back-top&gt;</code></pre>
         <table>
-          <tr><th>属性</th><th>类型</th><th>默认值</th><th>说明</th></tr>
-          <tr><td>visibility-height</td><td>number</td><td>200</td><td>显示阈值（px）</td></tr>
-          <tr><td>right</td><td>string</td><td>'40px'</td><td>距右距离</td></tr>
-          <tr><td>bottom</td><td>string</td><td>'40px'</td><td>距底距离</td></tr>
-          <tr><td>target</td><td>string</td><td>''</td><td>滚动容器选择器，缺省为 window</td></tr>
+          <tr>
+            <th>属性</th>
+            <th>类型</th>
+            <th>默认值</th>
+            <th>说明</th>
+          </tr>
+          <tr>
+            <td>visibility-height</td>
+            <td>number</td>
+            <td>200</td>
+            <td>显示阈值（px）</td>
+          </tr>
+          <tr>
+            <td>right</td>
+            <td>string</td>
+            <td>'40px'</td>
+            <td>距右距离</td>
+          </tr>
+          <tr>
+            <td>bottom</td>
+            <td>string</td>
+            <td>'40px'</td>
+            <td>距底距离</td>
+          </tr>
+          <tr>
+            <td>target</td>
+            <td>string</td>
+            <td>''</td>
+            <td>滚动容器选择器，缺省为 window</td>
+          </tr>
         </table>
         <h3>事件</h3>
         <table>
-          <tr><td>ld-click</td><td>-</td><td>点击回顶时触发</td></tr>
+          <tr>
+            <td>ld-click</td>
+            <td>-</td>
+            <td>点击回顶时触发</td>
+          </tr>
         </table>
 
         <!-- ============ Anchor ============ -->
@@ -238,13 +498,32 @@ registerButton();</code></pre>
 &lt;/ld-anchor&gt;</code></pre>
         <h3>ld-anchor-link 属性</h3>
         <table>
-          <tr><th>属性</th><th>类型</th><th>默认值</th><th>说明</th></tr>
-          <tr><td>href</td><td>string</td><td>''</td><td>#id 形式的目标锚点</td></tr>
-          <tr><td>label</td><td>string</td><td>''</td><td>显示文本（也可用默认插槽）</td></tr>
+          <tr>
+            <th>属性</th>
+            <th>类型</th>
+            <th>默认值</th>
+            <th>说明</th>
+          </tr>
+          <tr>
+            <td>href</td>
+            <td>string</td>
+            <td>''</td>
+            <td>#id 形式的目标锚点</td>
+          </tr>
+          <tr>
+            <td>label</td>
+            <td>string</td>
+            <td>''</td>
+            <td>显示文本（也可用默认插槽）</td>
+          </tr>
         </table>
         <h3>事件</h3>
         <table>
-          <tr><td>ld-change</td><td>{ href }</td><td>点击链接时触发</td></tr>
+          <tr>
+            <td>ld-change</td>
+            <td>{ href }</td>
+            <td>点击链接时触发</td>
+          </tr>
         </table>
 
         <!-- ============ Breadcrumb ============ -->
@@ -258,34 +537,103 @@ registerButton();</code></pre>
         </div>
         <h3>ld-breadcrumb 属性</h3>
         <table>
-          <tr><th>属性</th><th>类型</th><th>默认值</th><th>说明</th></tr>
-          <tr><td>separator</td><td>string</td><td>'/'</td><td>分隔符，传图标名则渲染图标</td></tr>
+          <tr>
+            <th>属性</th>
+            <th>类型</th>
+            <th>默认值</th>
+            <th>说明</th>
+          </tr>
+          <tr>
+            <td>separator</td>
+            <td>string</td>
+            <td>'/'</td>
+            <td>分隔符，传图标名则渲染图标</td>
+          </tr>
         </table>
         <h3>ld-breadcrumb-item 属性</h3>
         <table>
-          <tr><th>属性</th><th>类型</th><th>默认值</th><th>说明</th></tr>
-          <tr><td>href</td><td>string</td><td>''</td><td>链接地址，无则渲染纯文本</td></tr>
-          <tr><td>target</td><td>string</td><td>''</td><td>原生 target</td></tr>
+          <tr>
+            <th>属性</th>
+            <th>类型</th>
+            <th>默认值</th>
+            <th>说明</th>
+          </tr>
+          <tr>
+            <td>href</td>
+            <td>string</td>
+            <td>''</td>
+            <td>链接地址，无则渲染纯文本</td>
+          </tr>
+          <tr>
+            <td>target</td>
+            <td>string</td>
+            <td>''</td>
+            <td>原生 target</td>
+          </tr>
         </table>
 
         <!-- ============ Pagination ============ -->
         <h2 id="pagination">Pagination 分页</h2>
         <div class="demo column">
           <ld-pagination total="56"></ld-pagination>
-          <ld-pagination total="500" page-size="20" current="6" page-sizes="10,20,50" show-jumper></ld-pagination>
+          <ld-pagination
+            total="500"
+            page-size="20"
+            current="6"
+            page-sizes="10,20,50"
+            show-jumper
+          ></ld-pagination>
         </div>
         <table>
-          <tr><th>属性</th><th>类型</th><th>默认值</th><th>说明</th></tr>
-          <tr><td>total</td><td>number</td><td>0</td><td>总条数</td></tr>
-          <tr><td>page-size</td><td>number</td><td>10</td><td>每页条数</td></tr>
-          <tr><td>current</td><td>number</td><td>1</td><td>当前页</td></tr>
-          <tr><td>page-sizes</td><td>string</td><td>''</td><td>每页条数选项，如 "10,20,50"</td></tr>
-          <tr><td>show-jumper</td><td>boolean</td><td>false</td><td>显示页码跳转输入框</td></tr>
+          <tr>
+            <th>属性</th>
+            <th>类型</th>
+            <th>默认值</th>
+            <th>说明</th>
+          </tr>
+          <tr>
+            <td>total</td>
+            <td>number</td>
+            <td>0</td>
+            <td>总条数</td>
+          </tr>
+          <tr>
+            <td>page-size</td>
+            <td>number</td>
+            <td>10</td>
+            <td>每页条数</td>
+          </tr>
+          <tr>
+            <td>current</td>
+            <td>number</td>
+            <td>1</td>
+            <td>当前页</td>
+          </tr>
+          <tr>
+            <td>page-sizes</td>
+            <td>string</td>
+            <td>''</td>
+            <td>每页条数选项，如 "10,20,50"</td>
+          </tr>
+          <tr>
+            <td>show-jumper</td>
+            <td>boolean</td>
+            <td>false</td>
+            <td>显示页码跳转输入框</td>
+          </tr>
         </table>
         <h3>事件</h3>
         <table>
-          <tr><td>ld-change</td><td>{ current, pageSize }</td><td>切换页码</td></tr>
-          <tr><td>ld-size-change</td><td>{ pageSize, current }</td><td>切换每页条数</td></tr>
+          <tr>
+            <td>ld-change</td>
+            <td>{ current, pageSize }</td>
+            <td>切换页码</td>
+          </tr>
+          <tr>
+            <td>ld-size-change</td>
+            <td>{ pageSize, current }</td>
+            <td>切换每页条数</td>
+          </tr>
         </table>
 
         <!-- ============ Tabs ============ -->
@@ -303,25 +651,67 @@ registerButton();</code></pre>
         </div>
         <h3>ld-tabs 属性</h3>
         <table>
-          <tr><th>属性</th><th>类型</th><th>默认值</th><th>说明</th></tr>
-          <tr><td>active</td><td>string</td><td>''</td><td>当前激活页签的 name</td></tr>
-          <tr><td>type</td><td>'line' | 'card'</td><td>'line'</td><td>样式类型</td></tr>
+          <tr>
+            <th>属性</th>
+            <th>类型</th>
+            <th>默认值</th>
+            <th>说明</th>
+          </tr>
+          <tr>
+            <td>active</td>
+            <td>string</td>
+            <td>''</td>
+            <td>当前激活页签的 name</td>
+          </tr>
+          <tr>
+            <td>type</td>
+            <td>'line' | 'card'</td>
+            <td>'line'</td>
+            <td>样式类型</td>
+          </tr>
         </table>
         <h3>ld-tab 属性</h3>
         <table>
-          <tr><th>属性</th><th>类型</th><th>默认值</th><th>说明</th></tr>
-          <tr><td>label</td><td>string</td><td>''</td><td>页签标题</td></tr>
-          <tr><td>name</td><td>string</td><td>序号</td><td>唯一标识</td></tr>
-          <tr><td>disabled</td><td>boolean</td><td>false</td><td>禁用该页签</td></tr>
+          <tr>
+            <th>属性</th>
+            <th>类型</th>
+            <th>默认值</th>
+            <th>说明</th>
+          </tr>
+          <tr>
+            <td>label</td>
+            <td>string</td>
+            <td>''</td>
+            <td>页签标题</td>
+          </tr>
+          <tr>
+            <td>name</td>
+            <td>string</td>
+            <td>序号</td>
+            <td>唯一标识</td>
+          </tr>
+          <tr>
+            <td>disabled</td>
+            <td>boolean</td>
+            <td>false</td>
+            <td>禁用该页签</td>
+          </tr>
         </table>
         <h3>事件</h3>
         <table>
-          <tr><td>ld-change</td><td>{ name }</td><td>切换页签</td></tr>
+          <tr>
+            <td>ld-change</td>
+            <td>{ name }</td>
+            <td>切换页签</td>
+          </tr>
         </table>
 
         <!-- ============ Steps ============ -->
         <h2 id="steps">Steps 步骤条</h2>
-        <p class="desc">展示流程进度，支持横向与纵向排列，状态由 <code>current</code> 自动推导，也可在单个步骤上手动指定。</p>
+        <p class="desc">
+          展示流程进度，支持横向与纵向排列，状态由
+          <code>current</code> 自动推导，也可在单个步骤上手动指定。
+        </p>
         <div class="demo column">
           <ld-steps current="1">
             <ld-step title="提交申请" description="已提交"></ld-step>
@@ -336,22 +726,64 @@ registerButton();</code></pre>
         </div>
         <h3>ld-steps 属性</h3>
         <table>
-          <tr><th>属性</th><th>类型</th><th>默认值</th><th>说明</th></tr>
-          <tr><td>current</td><td>number</td><td>0</td><td>当前步骤序号，从 0 开始</td></tr>
-          <tr><td>direction</td><td>'horizontal' | 'vertical'</td><td>'horizontal'</td><td>排列方向</td></tr>
+          <tr>
+            <th>属性</th>
+            <th>类型</th>
+            <th>默认值</th>
+            <th>说明</th>
+          </tr>
+          <tr>
+            <td>current</td>
+            <td>number</td>
+            <td>0</td>
+            <td>当前步骤序号，从 0 开始</td>
+          </tr>
+          <tr>
+            <td>direction</td>
+            <td>'horizontal' | 'vertical'</td>
+            <td>'horizontal'</td>
+            <td>排列方向</td>
+          </tr>
         </table>
         <h3>ld-step 属性</h3>
         <table>
-          <tr><td>title</td><td>string</td><td>''</td><td>标题</td></tr>
-          <tr><td>description</td><td>string</td><td>''</td><td>描述文案（也可用默认插槽）</td></tr>
-          <tr><td>icon</td><td>string</td><td>''</td><td>自定义节点图标名</td></tr>
-          <tr><td>status</td><td>'wait' | 'process' | 'finish' | 'error'</td><td>-</td><td>手动指定状态，缺省由父级推导</td></tr>
-          <tr><td>disabled</td><td>boolean</td><td>false</td><td>禁用（标题置灰）</td></tr>
+          <tr>
+            <td>title</td>
+            <td>string</td>
+            <td>''</td>
+            <td>标题</td>
+          </tr>
+          <tr>
+            <td>description</td>
+            <td>string</td>
+            <td>''</td>
+            <td>描述文案（也可用默认插槽）</td>
+          </tr>
+          <tr>
+            <td>icon</td>
+            <td>string</td>
+            <td>''</td>
+            <td>自定义节点图标名</td>
+          </tr>
+          <tr>
+            <td>status</td>
+            <td>'wait' | 'process' | 'finish' | 'error'</td>
+            <td>-</td>
+            <td>手动指定状态，缺省由父级推导</td>
+          </tr>
+          <tr>
+            <td>disabled</td>
+            <td>boolean</td>
+            <td>false</td>
+            <td>禁用（标题置灰）</td>
+          </tr>
         </table>
 
         <!-- ============ Dropdown ============ -->
         <h2 id="dropdown">Dropdown 下拉菜单</h2>
-        <p class="desc">点击或悬浮触发元素后弹出菜单，选中菜单项会触发 <code>ld-select</code> 并自动收起面板。</p>
+        <p class="desc">
+          点击或悬浮触发元素后弹出菜单，选中菜单项会触发 <code>ld-select</code> 并自动收起面板。
+        </p>
         <div class="demo">
           <ld-dropdown>
             <ld-button slot="trigger">更多操作</ld-button>
@@ -372,27 +804,82 @@ registerButton();</code></pre>
 &lt;/ld-dropdown&gt;</code></pre>
         <h3>ld-dropdown 属性</h3>
         <table>
-          <tr><th>属性</th><th>类型</th><th>默认值</th><th>说明</th></tr>
-          <tr><td>trigger</td><td>'click' | 'hover'</td><td>'click'</td><td>触发方式</td></tr>
-          <tr><td>placement</td><td>'bottom-start' | 'bottom-end' | 'top-start' | 'top-end'</td><td>'bottom-start'</td><td>弹出位置</td></tr>
-          <tr><td>disabled</td><td>boolean</td><td>false</td><td>禁用</td></tr>
+          <tr>
+            <th>属性</th>
+            <th>类型</th>
+            <th>默认值</th>
+            <th>说明</th>
+          </tr>
+          <tr>
+            <td>trigger</td>
+            <td>'click' | 'hover'</td>
+            <td>'click'</td>
+            <td>触发方式</td>
+          </tr>
+          <tr>
+            <td>placement</td>
+            <td>'bottom-start' | 'bottom-end' | 'top-start' | 'top-end'</td>
+            <td>'bottom-start'</td>
+            <td>弹出位置</td>
+          </tr>
+          <tr>
+            <td>disabled</td>
+            <td>boolean</td>
+            <td>false</td>
+            <td>禁用</td>
+          </tr>
         </table>
         <h3>ld-dropdown-item 属性</h3>
         <table>
-          <tr><td>value</td><td>string</td><td>''</td><td>菜单项的值</td></tr>
-          <tr><td>icon</td><td>string</td><td>''</td><td>左侧图标名</td></tr>
-          <tr><td>variant</td><td>'' | 'error'</td><td>''</td><td>危险项（红色文案）</td></tr>
-          <tr><td>divider</td><td>boolean</td><td>false</td><td>下方显示分割线</td></tr>
-          <tr><td>disabled</td><td>boolean</td><td>false</td><td>禁用该项</td></tr>
+          <tr>
+            <td>value</td>
+            <td>string</td>
+            <td>''</td>
+            <td>菜单项的值</td>
+          </tr>
+          <tr>
+            <td>icon</td>
+            <td>string</td>
+            <td>''</td>
+            <td>左侧图标名</td>
+          </tr>
+          <tr>
+            <td>variant</td>
+            <td>'' | 'error'</td>
+            <td>''</td>
+            <td>危险项（红色文案）</td>
+          </tr>
+          <tr>
+            <td>divider</td>
+            <td>boolean</td>
+            <td>false</td>
+            <td>下方显示分割线</td>
+          </tr>
+          <tr>
+            <td>disabled</td>
+            <td>boolean</td>
+            <td>false</td>
+            <td>禁用该项</td>
+          </tr>
         </table>
         <h3>事件</h3>
         <table>
-          <tr><td>ld-select</td><td>{ value }</td><td>选中菜单项（事件由菜单项冒泡而出）</td></tr>
+          <tr>
+            <td>ld-select</td>
+            <td>{ value }</td>
+            <td>选中菜单项（事件由菜单项冒泡而出）</td>
+          </tr>
         </table>
         <h3>插槽</h3>
         <table>
-          <tr><td>trigger</td><td>触发元素</td></tr>
-          <tr><td>默认</td><td>若干 ld-dropdown-item</td></tr>
+          <tr>
+            <td>trigger</td>
+            <td>触发元素</td>
+          </tr>
+          <tr>
+            <td>默认</td>
+            <td>若干 ld-dropdown-item</td>
+          </tr>
         </table>
 
         <!-- ============ Input ============ -->
@@ -404,32 +891,125 @@ registerButton();</code></pre>
           <ld-input class="w-240" status="error" value="错误状态"></ld-input>
         </div>
         <table>
-          <tr><th>属性</th><th>类型</th><th>默认值</th><th>说明</th></tr>
-          <tr><td>value</td><td>string</td><td>''</td><td>输入值</td></tr>
-          <tr><td>placeholder</td><td>string</td><td>''</td><td>占位文本</td></tr>
-          <tr><td>type</td><td>string</td><td>'text'</td><td>原生输入类型</td></tr>
-          <tr><td>min / max / step</td><td>string | number</td><td>-</td><td>原生范围与步长，支持 0；依输入 type 生效</td></tr>
-          <tr><td>pattern / list</td><td>string</td><td>-</td><td>正则校验 / datalist ID</td></tr>
-          <tr><td>disabled / readonly</td><td>boolean</td><td>false</td><td>禁用 / 只读</td></tr>
-          <tr><td>clearable</td><td>boolean</td><td>false</td><td>显示清空按钮</td></tr>
-          <tr><td>maxlength</td><td>number</td><td>-</td><td>最大长度（显示字数统计）</td></tr>
-          <tr><td>name / form</td><td>string</td><td>''</td><td>原生表单字段名 / 所属表单 ID</td></tr>
-          <tr><td>required</td><td>boolean</td><td>false</td><td>原生必填校验</td></tr>
-          <tr><td>minlength</td><td>number</td><td>-</td><td>最小输入长度</td></tr>
-          <tr><td>autocomplete / inputmode / enterkeyhint</td><td>string</td><td>-</td><td>自动填充、软键盘与回车键提示</td></tr>
-          <tr><td>size</td><td>'s' | 'm' | 'l'</td><td>'m'</td><td>尺寸</td></tr>
-          <tr><td>status</td><td>'' | 'error' | 'warning'</td><td>''</td><td>校验状态</td></tr>
+          <tr>
+            <th>属性</th>
+            <th>类型</th>
+            <th>默认值</th>
+            <th>说明</th>
+          </tr>
+          <tr>
+            <td>value</td>
+            <td>string</td>
+            <td>''</td>
+            <td>输入值</td>
+          </tr>
+          <tr>
+            <td>placeholder</td>
+            <td>string</td>
+            <td>''</td>
+            <td>占位文本</td>
+          </tr>
+          <tr>
+            <td>type</td>
+            <td>string</td>
+            <td>'text'</td>
+            <td>原生输入类型</td>
+          </tr>
+          <tr>
+            <td>min / max / step</td>
+            <td>string | number</td>
+            <td>-</td>
+            <td>原生范围与步长，支持 0；依输入 type 生效</td>
+          </tr>
+          <tr>
+            <td>pattern / list</td>
+            <td>string</td>
+            <td>-</td>
+            <td>正则校验 / datalist ID</td>
+          </tr>
+          <tr>
+            <td>disabled / readonly</td>
+            <td>boolean</td>
+            <td>false</td>
+            <td>禁用 / 只读</td>
+          </tr>
+          <tr>
+            <td>clearable</td>
+            <td>boolean</td>
+            <td>false</td>
+            <td>显示清空按钮</td>
+          </tr>
+          <tr>
+            <td>maxlength</td>
+            <td>number</td>
+            <td>-</td>
+            <td>最大长度（显示字数统计）</td>
+          </tr>
+          <tr>
+            <td>name / form</td>
+            <td>string</td>
+            <td>''</td>
+            <td>原生表单字段名 / 所属表单 ID</td>
+          </tr>
+          <tr>
+            <td>required</td>
+            <td>boolean</td>
+            <td>false</td>
+            <td>原生必填校验</td>
+          </tr>
+          <tr>
+            <td>minlength</td>
+            <td>number</td>
+            <td>-</td>
+            <td>最小输入长度</td>
+          </tr>
+          <tr>
+            <td>autocomplete / inputmode / enterkeyhint</td>
+            <td>string</td>
+            <td>-</td>
+            <td>自动填充、软键盘与回车键提示</td>
+          </tr>
+          <tr>
+            <td>size</td>
+            <td>'s' | 'm' | 'l'</td>
+            <td>'m'</td>
+            <td>尺寸</td>
+          </tr>
+          <tr>
+            <td>status</td>
+            <td>'' | 'error' | 'warning'</td>
+            <td>''</td>
+            <td>校验状态</td>
+          </tr>
         </table>
         <h3>事件</h3>
         <table>
-          <tr><td>ld-input</td><td>{ value }</td><td>每次输入</td></tr>
-          <tr><td>ld-change</td><td>{ value }</td><td>失焦或回车</td></tr>
-          <tr><td>ld-clear</td><td>-</td><td>点击清空</td></tr>
+          <tr>
+            <td>ld-input</td>
+            <td>{ value }</td>
+            <td>每次输入</td>
+          </tr>
+          <tr>
+            <td>ld-change</td>
+            <td>{ value }</td>
+            <td>失焦或回车</td>
+          </tr>
+          <tr>
+            <td>ld-clear</td>
+            <td>-</td>
+            <td>点击清空</td>
+          </tr>
         </table>
         <h3>插槽</h3>
         <table>
-          <tr><td>prefix</td><td>输入框内前缀</td></tr>
-          <tr><td>suffix</td><td>输入框内后缀</td></tr>
+          <tr>
+            <td>prefix</td>
+            <td>输入框内前缀</td>
+          </tr>
+          <tr>
+            <td>suffix</td>
+            <td>输入框内后缀</td>
+          </tr>
         </table>
 
         <!-- ============ Password ============ -->
@@ -437,11 +1017,16 @@ registerButton();</code></pre>
         <div class="demo">
           <ld-password-input class="w-240" placeholder="请输入密码"></ld-password-input>
         </div>
-        <p class="desc">继承 Input 的全部输入属性，包括 name / form / required / minlength / pattern / autocomplete，右侧眼睛图标切换明文/密文。事件同 Input（ld-input / ld-change）。</p>
+        <p class="desc">
+          继承 Input 的全部输入属性，包括 name / form / required / minlength / pattern /
+          autocomplete，右侧眼睛图标切换明文/密文。事件同 Input（ld-input / ld-change）。
+        </p>
 
         <!-- ============ Textarea ============ -->
         <h2 id="textarea">Textarea 多行文本</h2>
-        <p class="desc">默认最小高度 54px，支持字数统计、底部提示、随内容自适应高度与拖拽调整尺寸。</p>
+        <p class="desc">
+          默认最小高度 54px，支持字数统计、底部提示、随内容自适应高度与拖拽调整尺寸。
+        </p>
         <div class="demo column">
           <ld-textarea placeholder="请输入备注" maxlength="50" tips="不超过 50 字"></ld-textarea>
           <ld-textarea autosize rows="2" placeholder="高度随内容自适应"></ld-textarea>
@@ -451,25 +1036,103 @@ registerButton();</code></pre>
         <pre><code>&lt;ld-textarea placeholder="请输入备注" maxlength="200"&gt;&lt;/ld-textarea&gt;
 &lt;ld-textarea autosize rows="2"&gt;&lt;/ld-textarea&gt;</code></pre>
         <table>
-          <tr><th>属性</th><th>类型</th><th>默认值</th><th>说明</th></tr>
-          <tr><td>value</td><td>string</td><td>''</td><td>输入值</td></tr>
-          <tr><td>placeholder</td><td>string</td><td>''</td><td>占位文本</td></tr>
-          <tr><td>rows</td><td>number</td><td>3</td><td>默认显示行数</td></tr>
-          <tr><td>disabled / readonly</td><td>boolean</td><td>false</td><td>禁用 / 只读</td></tr>
-          <tr><td>maxlength</td><td>number</td><td>-</td><td>最大长度（显示字数统计）</td></tr>
-          <tr><td>name / form</td><td>string</td><td>''</td><td>原生表单字段名 / 所属表单 ID</td></tr>
-          <tr><td>required</td><td>boolean</td><td>false</td><td>原生必填校验</td></tr>
-          <tr><td>minlength</td><td>number</td><td>-</td><td>最小输入长度</td></tr>
-          <tr><td>autocomplete / inputmode / enterkeyhint</td><td>string</td><td>-</td><td>自动填充、软键盘与回车键提示</td></tr>
-          <tr><td>autosize</td><td>boolean</td><td>false</td><td>高度随内容自适应</td></tr>
-          <tr><td>status</td><td>'' | 'error' | 'warning'</td><td>''</td><td>校验状态</td></tr>
-          <tr><td>resize</td><td>'none' | 'vertical' | 'horizontal' | 'both'</td><td>'vertical'</td><td>拖拽调整尺寸的方向</td></tr>
-          <tr><td>tips</td><td>string</td><td>''</td><td>底部辅助提示文案</td></tr>
+          <tr>
+            <th>属性</th>
+            <th>类型</th>
+            <th>默认值</th>
+            <th>说明</th>
+          </tr>
+          <tr>
+            <td>value</td>
+            <td>string</td>
+            <td>''</td>
+            <td>输入值</td>
+          </tr>
+          <tr>
+            <td>placeholder</td>
+            <td>string</td>
+            <td>''</td>
+            <td>占位文本</td>
+          </tr>
+          <tr>
+            <td>rows</td>
+            <td>number</td>
+            <td>3</td>
+            <td>默认显示行数</td>
+          </tr>
+          <tr>
+            <td>disabled / readonly</td>
+            <td>boolean</td>
+            <td>false</td>
+            <td>禁用 / 只读</td>
+          </tr>
+          <tr>
+            <td>maxlength</td>
+            <td>number</td>
+            <td>-</td>
+            <td>最大长度（显示字数统计）</td>
+          </tr>
+          <tr>
+            <td>name / form</td>
+            <td>string</td>
+            <td>''</td>
+            <td>原生表单字段名 / 所属表单 ID</td>
+          </tr>
+          <tr>
+            <td>required</td>
+            <td>boolean</td>
+            <td>false</td>
+            <td>原生必填校验</td>
+          </tr>
+          <tr>
+            <td>minlength</td>
+            <td>number</td>
+            <td>-</td>
+            <td>最小输入长度</td>
+          </tr>
+          <tr>
+            <td>autocomplete / inputmode / enterkeyhint</td>
+            <td>string</td>
+            <td>-</td>
+            <td>自动填充、软键盘与回车键提示</td>
+          </tr>
+          <tr>
+            <td>autosize</td>
+            <td>boolean</td>
+            <td>false</td>
+            <td>高度随内容自适应</td>
+          </tr>
+          <tr>
+            <td>status</td>
+            <td>'' | 'error' | 'warning'</td>
+            <td>''</td>
+            <td>校验状态</td>
+          </tr>
+          <tr>
+            <td>resize</td>
+            <td>'none' | 'vertical' | 'horizontal' | 'both'</td>
+            <td>'vertical'</td>
+            <td>拖拽调整尺寸的方向</td>
+          </tr>
+          <tr>
+            <td>tips</td>
+            <td>string</td>
+            <td>''</td>
+            <td>底部辅助提示文案</td>
+          </tr>
         </table>
         <h3>事件</h3>
         <table>
-          <tr><td>ld-input</td><td>{ value }</td><td>每次输入</td></tr>
-          <tr><td>ld-change</td><td>{ value }</td><td>失焦</td></tr>
+          <tr>
+            <td>ld-input</td>
+            <td>{ value }</td>
+            <td>每次输入</td>
+          </tr>
+          <tr>
+            <td>ld-change</td>
+            <td>{ value }</td>
+            <td>失焦</td>
+          </tr>
         </table>
 
         <!-- ============ Checkbox ============ -->
@@ -484,21 +1147,64 @@ registerButton();</code></pre>
         </div>
         <h3>ld-checkbox 属性</h3>
         <table>
-          <tr><th>属性</th><th>类型</th><th>默认值</th><th>说明</th></tr>
-          <tr><td>checked</td><td>boolean</td><td>false</td><td>是否勾选</td></tr>
-          <tr><td>indeterminate</td><td>boolean</td><td>false</td><td>半选状态</td></tr>
-          <tr><td>disabled</td><td>boolean</td><td>false</td><td>禁用</td></tr>
-          <tr><td>value</td><td>string</td><td>''</td><td>选项值（组内使用）</td></tr>
+          <tr>
+            <th>属性</th>
+            <th>类型</th>
+            <th>默认值</th>
+            <th>说明</th>
+          </tr>
+          <tr>
+            <td>checked</td>
+            <td>boolean</td>
+            <td>false</td>
+            <td>是否勾选</td>
+          </tr>
+          <tr>
+            <td>indeterminate</td>
+            <td>boolean</td>
+            <td>false</td>
+            <td>半选状态</td>
+          </tr>
+          <tr>
+            <td>disabled</td>
+            <td>boolean</td>
+            <td>false</td>
+            <td>禁用</td>
+          </tr>
+          <tr>
+            <td>value</td>
+            <td>string</td>
+            <td>''</td>
+            <td>选项值（组内使用）</td>
+          </tr>
         </table>
         <h3>ld-checkbox-group 属性</h3>
         <table>
-          <tr><td>value</td><td>string[]（属性传逗号分隔字符串）</td><td>[]</td><td>选中值数组</td></tr>
-          <tr><td>disabled</td><td>boolean</td><td>false</td><td>整组禁用</td></tr>
+          <tr>
+            <td>value</td>
+            <td>string[]（属性传逗号分隔字符串）</td>
+            <td>[]</td>
+            <td>选中值数组</td>
+          </tr>
+          <tr>
+            <td>disabled</td>
+            <td>boolean</td>
+            <td>false</td>
+            <td>整组禁用</td>
+          </tr>
         </table>
         <h3>事件</h3>
         <table>
-          <tr><td>ld-change（单选）</td><td>{ checked }</td><td>勾选状态变化</td></tr>
-          <tr><td>ld-change（组）</td><td>{ value: string[] }</td><td>组选中值变化</td></tr>
+          <tr>
+            <td>ld-change（单选）</td>
+            <td>{ checked }</td>
+            <td>勾选状态变化</td>
+          </tr>
+          <tr>
+            <td>ld-change（组）</td>
+            <td>{ value: string[] }</td>
+            <td>组选中值变化</td>
+          </tr>
         </table>
 
         <!-- ============ Radio ============ -->
@@ -512,18 +1218,47 @@ registerButton();</code></pre>
         </div>
         <h3>ld-radio 属性</h3>
         <table>
-          <tr><td>checked</td><td>boolean</td><td>false</td><td>是否选中</td></tr>
-          <tr><td>disabled</td><td>boolean</td><td>false</td><td>禁用</td></tr>
-          <tr><td>value</td><td>string</td><td>''</td><td>选项值</td></tr>
+          <tr>
+            <td>checked</td>
+            <td>boolean</td>
+            <td>false</td>
+            <td>是否选中</td>
+          </tr>
+          <tr>
+            <td>disabled</td>
+            <td>boolean</td>
+            <td>false</td>
+            <td>禁用</td>
+          </tr>
+          <tr>
+            <td>value</td>
+            <td>string</td>
+            <td>''</td>
+            <td>选项值</td>
+          </tr>
         </table>
         <h3>ld-radio-group 属性</h3>
         <table>
-          <tr><td>value</td><td>string</td><td>''</td><td>选中值</td></tr>
-          <tr><td>disabled</td><td>boolean</td><td>false</td><td>整组禁用</td></tr>
+          <tr>
+            <td>value</td>
+            <td>string</td>
+            <td>''</td>
+            <td>选中值</td>
+          </tr>
+          <tr>
+            <td>disabled</td>
+            <td>boolean</td>
+            <td>false</td>
+            <td>整组禁用</td>
+          </tr>
         </table>
         <h3>事件</h3>
         <table>
-          <tr><td>ld-change（组）</td><td>{ value }</td><td>选中值变化</td></tr>
+          <tr>
+            <td>ld-change（组）</td>
+            <td>{ value }</td>
+            <td>选中值变化</td>
+          </tr>
         </table>
 
         <!-- ============ Select ============ -->
@@ -538,27 +1273,79 @@ registerButton();</code></pre>
         </div>
         <h3>ld-select 属性</h3>
         <table>
-          <tr><th>属性</th><th>类型</th><th>默认值</th><th>说明</th></tr>
-          <tr><td>value</td><td>string</td><td>''</td><td>选中值</td></tr>
-          <tr><td>placeholder</td><td>string</td><td>''</td><td>占位文本</td></tr>
-          <tr><td>disabled</td><td>boolean</td><td>false</td><td>禁用</td></tr>
-          <tr><td>clearable</td><td>boolean</td><td>false</td><td>可清空</td></tr>
-          <tr><td>size</td><td>'s' | 'm' | 'l'</td><td>'m'</td><td>尺寸</td></tr>
+          <tr>
+            <th>属性</th>
+            <th>类型</th>
+            <th>默认值</th>
+            <th>说明</th>
+          </tr>
+          <tr>
+            <td>value</td>
+            <td>string</td>
+            <td>''</td>
+            <td>选中值</td>
+          </tr>
+          <tr>
+            <td>placeholder</td>
+            <td>string</td>
+            <td>''</td>
+            <td>占位文本</td>
+          </tr>
+          <tr>
+            <td>disabled</td>
+            <td>boolean</td>
+            <td>false</td>
+            <td>禁用</td>
+          </tr>
+          <tr>
+            <td>clearable</td>
+            <td>boolean</td>
+            <td>false</td>
+            <td>可清空</td>
+          </tr>
+          <tr>
+            <td>size</td>
+            <td>'s' | 'm' | 'l'</td>
+            <td>'m'</td>
+            <td>尺寸</td>
+          </tr>
         </table>
         <h3>ld-option 属性</h3>
         <table>
-          <tr><td>value</td><td>string</td><td>''</td><td>选项值</td></tr>
-          <tr><td>label</td><td>string</td><td>默认插槽</td><td>显示文本</td></tr>
-          <tr><td>disabled</td><td>boolean</td><td>false</td><td>禁用该项</td></tr>
+          <tr>
+            <td>value</td>
+            <td>string</td>
+            <td>''</td>
+            <td>选项值</td>
+          </tr>
+          <tr>
+            <td>label</td>
+            <td>string</td>
+            <td>默认插槽</td>
+            <td>显示文本</td>
+          </tr>
+          <tr>
+            <td>disabled</td>
+            <td>boolean</td>
+            <td>false</td>
+            <td>禁用该项</td>
+          </tr>
         </table>
         <h3>事件</h3>
         <table>
-          <tr><td>ld-change</td><td>{ value }</td><td>选中变化</td></tr>
+          <tr>
+            <td>ld-change</td>
+            <td>{ value }</td>
+            <td>选中变化</td>
+          </tr>
         </table>
 
         <!-- ============ DatePicker ============ -->
         <h2 id="date-picker">DatePicker 日期选择器</h2>
-        <p class="desc">支持单日和双月日期区间选择。区间在第二次点选后提交，反向选择自动排序；Esc 或点击外部取消未完成的选择。</p>
+        <p class="desc">
+          支持单日和双月日期区间选择。区间在第二次点选后提交，反向选择自动排序；Esc
+          或点击外部取消未完成的选择。
+        </p>
         <div class="demo">
           <ld-date-picker class="w-240" placeholder="选择日期" clearable></ld-date-picker>
           <ld-date-picker class="w-240" value="2026-10-17" clearable></ld-date-picker>
@@ -566,8 +1353,18 @@ registerButton();</code></pre>
         </div>
         <div class="demo">
           <ld-date-picker style="width: 320px" range clearable></ld-date-picker>
-          <ld-date-picker style="width: 320px" range value="2026-10-26,2026-11-05" clearable></ld-date-picker>
-          <ld-date-picker style="width: 320px" range value="2026-10-01,2026-10-07" disabled></ld-date-picker>
+          <ld-date-picker
+            style="width: 320px"
+            range
+            value="2026-10-26,2026-11-05"
+            clearable
+          ></ld-date-picker>
+          <ld-date-picker
+            style="width: 320px"
+            range
+            value="2026-10-01,2026-10-07"
+            disabled
+          ></ld-date-picker>
         </div>
         <pre><code>&lt;ld-date-picker range value="2026-10-26,2026-11-05" clearable&gt;&lt;/ld-date-picker&gt;
 
@@ -576,16 +1373,50 @@ picker.range = true;
 picker.value = ['2026-10-26', '2026-11-05'];
 picker.addEventListener('ld-change', (event) =&gt; console.log(event.detail.value));</code></pre>
         <table>
-          <tr><th>属性</th><th>类型</th><th>默认值</th><th>说明</th></tr>
-          <tr><td>value</td><td>string | [string, string] | []</td><td>''</td><td>单日为 YYYY-MM-DD；区间为两个日期的数组，HTML 属性使用逗号分隔</td></tr>
-          <tr><td>range</td><td>boolean</td><td>false</td><td>日期区间模式，显示连续两个月</td></tr>
-          <tr><td>placeholder</td><td>string</td><td>''</td><td>默认按模式显示「请选择日期」或「请选择日期区间」</td></tr>
-          <tr><td>disabled</td><td>boolean</td><td>false</td><td>禁用</td></tr>
-          <tr><td>clearable</td><td>boolean</td><td>false</td><td>可清空</td></tr>
+          <tr>
+            <th>属性</th>
+            <th>类型</th>
+            <th>默认值</th>
+            <th>说明</th>
+          </tr>
+          <tr>
+            <td>value</td>
+            <td>string | [string, string] | []</td>
+            <td>''</td>
+            <td>单日为 YYYY-MM-DD；区间为两个日期的数组，HTML 属性使用逗号分隔</td>
+          </tr>
+          <tr>
+            <td>range</td>
+            <td>boolean</td>
+            <td>false</td>
+            <td>日期区间模式，显示连续两个月</td>
+          </tr>
+          <tr>
+            <td>placeholder</td>
+            <td>string</td>
+            <td>''</td>
+            <td>默认按模式显示「请选择日期」或「请选择日期区间」</td>
+          </tr>
+          <tr>
+            <td>disabled</td>
+            <td>boolean</td>
+            <td>false</td>
+            <td>禁用</td>
+          </tr>
+          <tr>
+            <td>clearable</td>
+            <td>boolean</td>
+            <td>false</td>
+            <td>可清空</td>
+          </tr>
         </table>
         <h3>事件</h3>
         <table>
-          <tr><td>ld-change</td><td>{ value }</td><td>单日选中或区间选择完成时触发；清空单日返回 ''，清空区间返回 []</td></tr>
+          <tr>
+            <td>ld-change</td>
+            <td>{ value }</td>
+            <td>单日选中或区间选择完成时触发；清空单日返回 ''，清空区间返回 []</td>
+          </tr>
         </table>
         <p class="desc">面板支持年/月切换、上下月补位日期点选、今天高亮与「今天」快捷键。</p>
 
@@ -599,15 +1430,44 @@ picker.addEventListener('ld-change', (event) =&gt; console.log(event.detail.valu
           <ld-switch disabled checked></ld-switch>
         </div>
         <table>
-          <tr><th>属性</th><th>类型</th><th>默认值</th><th>说明</th></tr>
-          <tr><td>checked</td><td>boolean</td><td>false</td><td>开关状态</td></tr>
-          <tr><td>disabled</td><td>boolean</td><td>false</td><td>禁用</td></tr>
-          <tr><td>loading</td><td>boolean</td><td>false</td><td>加载中</td></tr>
-          <tr><td>size</td><td>'s' | 'm'</td><td>'m'</td><td>尺寸</td></tr>
+          <tr>
+            <th>属性</th>
+            <th>类型</th>
+            <th>默认值</th>
+            <th>说明</th>
+          </tr>
+          <tr>
+            <td>checked</td>
+            <td>boolean</td>
+            <td>false</td>
+            <td>开关状态</td>
+          </tr>
+          <tr>
+            <td>disabled</td>
+            <td>boolean</td>
+            <td>false</td>
+            <td>禁用</td>
+          </tr>
+          <tr>
+            <td>loading</td>
+            <td>boolean</td>
+            <td>false</td>
+            <td>加载中</td>
+          </tr>
+          <tr>
+            <td>size</td>
+            <td>'s' | 'm'</td>
+            <td>'m'</td>
+            <td>尺寸</td>
+          </tr>
         </table>
         <h3>事件</h3>
         <table>
-          <tr><td>ld-change</td><td>{ checked }</td><td>状态切换</td></tr>
+          <tr>
+            <td>ld-change</td>
+            <td>{ checked }</td>
+            <td>状态切换</td>
+          </tr>
         </table>
 
         <!-- ============ Tag ============ -->
@@ -623,15 +1483,44 @@ picker.addEventListener('ld-change', (event) =&gt; console.log(event.detail.valu
           <ld-tag variant="success" closable>可关闭</ld-tag>
         </div>
         <table>
-          <tr><th>属性</th><th>类型</th><th>默认值</th><th>说明</th></tr>
-          <tr><td>variant</td><td>'' | 'primary' | 'success' | 'warning' | 'danger'</td><td>''</td><td>语义类型</td></tr>
-          <tr><td>theme</td><td>'light' | 'dark' | 'outline'</td><td>'light'</td><td>主题</td></tr>
-          <tr><td>size</td><td>'s' | 'm' | 'l'</td><td>'m'</td><td>尺寸</td></tr>
-          <tr><td>closable</td><td>boolean</td><td>false</td><td>显示关闭按钮</td></tr>
+          <tr>
+            <th>属性</th>
+            <th>类型</th>
+            <th>默认值</th>
+            <th>说明</th>
+          </tr>
+          <tr>
+            <td>variant</td>
+            <td>'' | 'primary' | 'success' | 'warning' | 'danger'</td>
+            <td>''</td>
+            <td>语义类型</td>
+          </tr>
+          <tr>
+            <td>theme</td>
+            <td>'light' | 'dark' | 'outline'</td>
+            <td>'light'</td>
+            <td>主题</td>
+          </tr>
+          <tr>
+            <td>size</td>
+            <td>'s' | 'm' | 'l'</td>
+            <td>'m'</td>
+            <td>尺寸</td>
+          </tr>
+          <tr>
+            <td>closable</td>
+            <td>boolean</td>
+            <td>false</td>
+            <td>显示关闭按钮</td>
+          </tr>
         </table>
         <h3>事件</h3>
         <table>
-          <tr><td>ld-close</td><td>-</td><td>点击关闭（随后自动移除）</td></tr>
+          <tr>
+            <td>ld-close</td>
+            <td>-</td>
+            <td>点击关闭（随后自动移除）</td>
+          </tr>
         </table>
 
         <!-- ============ Badge ============ -->
@@ -643,12 +1532,42 @@ picker.addEventListener('ld-change', (event) =&gt; console.log(event.detail.valu
           <ld-badge value="热" standalone></ld-badge>
         </div>
         <table>
-          <tr><th>属性</th><th>类型</th><th>默认值</th><th>说明</th></tr>
-          <tr><td>value</td><td>string | number</td><td>''</td><td>徽标内容</td></tr>
-          <tr><td>max</td><td>number</td><td>-</td><td>超过显示 max+</td></tr>
-          <tr><td>dot</td><td>boolean</td><td>false</td><td>仅显示红点</td></tr>
-          <tr><td>hidden</td><td>boolean</td><td>false</td><td>隐藏徽标</td></tr>
-          <tr><td>standalone</td><td>boolean</td><td>false</td><td>独立显示（无包裹内容）</td></tr>
+          <tr>
+            <th>属性</th>
+            <th>类型</th>
+            <th>默认值</th>
+            <th>说明</th>
+          </tr>
+          <tr>
+            <td>value</td>
+            <td>string | number</td>
+            <td>''</td>
+            <td>徽标内容</td>
+          </tr>
+          <tr>
+            <td>max</td>
+            <td>number</td>
+            <td>-</td>
+            <td>超过显示 max+</td>
+          </tr>
+          <tr>
+            <td>dot</td>
+            <td>boolean</td>
+            <td>false</td>
+            <td>仅显示红点</td>
+          </tr>
+          <tr>
+            <td>hidden</td>
+            <td>boolean</td>
+            <td>false</td>
+            <td>隐藏徽标</td>
+          </tr>
+          <tr>
+            <td>standalone</td>
+            <td>boolean</td>
+            <td>false</td>
+            <td>独立显示（无包裹内容）</td>
+          </tr>
         </table>
 
         <!-- ============ Collapse ============ -->
@@ -662,19 +1581,53 @@ picker.addEventListener('ld-change', (event) =&gt; console.log(event.detail.valu
         </div>
         <h3>ld-collapse 属性</h3>
         <table>
-          <tr><th>属性</th><th>类型</th><th>默认值</th><th>说明</th></tr>
-          <tr><td>active</td><td>string</td><td>''</td><td>展开项 name，空格分隔多个</td></tr>
-          <tr><td>accordion</td><td>boolean</td><td>false</td><td>手风琴模式</td></tr>
+          <tr>
+            <th>属性</th>
+            <th>类型</th>
+            <th>默认值</th>
+            <th>说明</th>
+          </tr>
+          <tr>
+            <td>active</td>
+            <td>string</td>
+            <td>''</td>
+            <td>展开项 name，空格分隔多个</td>
+          </tr>
+          <tr>
+            <td>accordion</td>
+            <td>boolean</td>
+            <td>false</td>
+            <td>手风琴模式</td>
+          </tr>
         </table>
         <h3>ld-collapse-item 属性</h3>
         <table>
-          <tr><td>title</td><td>string</td><td>''</td><td>面板标题</td></tr>
-          <tr><td>name</td><td>string</td><td>序号</td><td>唯一标识</td></tr>
-          <tr><td>disabled</td><td>boolean</td><td>false</td><td>禁用</td></tr>
+          <tr>
+            <td>title</td>
+            <td>string</td>
+            <td>''</td>
+            <td>面板标题</td>
+          </tr>
+          <tr>
+            <td>name</td>
+            <td>string</td>
+            <td>序号</td>
+            <td>唯一标识</td>
+          </tr>
+          <tr>
+            <td>disabled</td>
+            <td>boolean</td>
+            <td>false</td>
+            <td>禁用</td>
+          </tr>
         </table>
         <h3>事件</h3>
         <table>
-          <tr><td>ld-change</td><td>{ active: string[] }</td><td>展开项变化</td></tr>
+          <tr>
+            <td>ld-change</td>
+            <td>{ active: string[] }</td>
+            <td>展开项变化</td>
+          </tr>
         </table>
 
         <!-- ============ Progress ============ -->
@@ -686,17 +1639,49 @@ picker.addEventListener('ld-change', (event) =&gt; console.log(event.detail.valu
           <ld-progress percentage="60" text-inside stroke-width="16"></ld-progress>
         </div>
         <table>
-          <tr><th>属性</th><th>类型</th><th>默认值</th><th>说明</th></tr>
-          <tr><td>percentage</td><td>number</td><td>0</td><td>百分比 0-100</td></tr>
-          <tr><td>status</td><td>'' | 'success' | 'warning' | 'danger'</td><td>''</td><td>状态色</td></tr>
-          <tr><td>stroke-width</td><td>number</td><td>6</td><td>条宽（px）</td></tr>
-          <tr><td>show-text</td><td>boolean</td><td>true</td><td>显示百分比文字</td></tr>
-          <tr><td>text-inside</td><td>boolean</td><td>false</td><td>文字置于条内</td></tr>
+          <tr>
+            <th>属性</th>
+            <th>类型</th>
+            <th>默认值</th>
+            <th>说明</th>
+          </tr>
+          <tr>
+            <td>percentage</td>
+            <td>number</td>
+            <td>0</td>
+            <td>百分比 0-100</td>
+          </tr>
+          <tr>
+            <td>status</td>
+            <td>'' | 'success' | 'warning' | 'danger'</td>
+            <td>''</td>
+            <td>状态色</td>
+          </tr>
+          <tr>
+            <td>stroke-width</td>
+            <td>number</td>
+            <td>6</td>
+            <td>条宽（px）</td>
+          </tr>
+          <tr>
+            <td>show-text</td>
+            <td>boolean</td>
+            <td>true</td>
+            <td>显示百分比文字</td>
+          </tr>
+          <tr>
+            <td>text-inside</td>
+            <td>boolean</td>
+            <td>false</td>
+            <td>文字置于条内</td>
+          </tr>
         </table>
 
         <!-- ============ Avatar ============ -->
         <h2 id="avatar">Avatar 头像</h2>
-        <p class="desc">支持图片、图标与文字三种形态，尺寸小 24 / 中 32 / 大 40，图片加载失败自动回退。</p>
+        <p class="desc">
+          支持图片、图标与文字三种形态，尺寸小 24 / 中 32 / 大 40，图片加载失败自动回退。
+        </p>
         <div class="demo">
           <ld-avatar src="https://avatars.githubusercontent.com/u/9919?s=64" alt="用户"></ld-avatar>
           <ld-avatar>腾</ld-avatar>
@@ -712,18 +1697,63 @@ picker.addEventListener('ld-change', (event) =&gt; console.log(event.detail.valu
         </div>
         <h3>ld-avatar 属性</h3>
         <table>
-          <tr><th>属性</th><th>类型</th><th>默认值</th><th>说明</th></tr>
-          <tr><td>src</td><td>string</td><td>''</td><td>图片地址</td></tr>
-          <tr><td>alt</td><td>string</td><td>''</td><td>图片替代文本</td></tr>
-          <tr><td>icon</td><td>string</td><td>''</td><td>图标名（无图片时生效）</td></tr>
-          <tr><td>size</td><td>'s' | 'm' | 'l'</td><td>'m'</td><td>尺寸</td></tr>
-          <tr><td>shape</td><td>'circle' | 'round'</td><td>'circle'</td><td>形状</td></tr>
+          <tr>
+            <th>属性</th>
+            <th>类型</th>
+            <th>默认值</th>
+            <th>说明</th>
+          </tr>
+          <tr>
+            <td>src</td>
+            <td>string</td>
+            <td>''</td>
+            <td>图片地址</td>
+          </tr>
+          <tr>
+            <td>alt</td>
+            <td>string</td>
+            <td>''</td>
+            <td>图片替代文本</td>
+          </tr>
+          <tr>
+            <td>icon</td>
+            <td>string</td>
+            <td>''</td>
+            <td>图标名（无图片时生效）</td>
+          </tr>
+          <tr>
+            <td>size</td>
+            <td>'s' | 'm' | 'l'</td>
+            <td>'m'</td>
+            <td>尺寸</td>
+          </tr>
+          <tr>
+            <td>shape</td>
+            <td>'circle' | 'round'</td>
+            <td>'circle'</td>
+            <td>形状</td>
+          </tr>
         </table>
         <h3>ld-avatar-group 属性</h3>
         <table>
-          <tr><td>max</td><td>number</td><td>0</td><td>最多显示数量，0 不限制</td></tr>
-          <tr><td>cascading</td><td>'left' | 'right'</td><td>'right'</td><td>叠放方向</td></tr>
-          <tr><td>size / shape</td><td>-</td><td>'m' / 'circle'</td><td>仅作用于「+N」占位头像</td></tr>
+          <tr>
+            <td>max</td>
+            <td>number</td>
+            <td>0</td>
+            <td>最多显示数量，0 不限制</td>
+          </tr>
+          <tr>
+            <td>cascading</td>
+            <td>'left' | 'right'</td>
+            <td>'right'</td>
+            <td>叠放方向</td>
+          </tr>
+          <tr>
+            <td>size / shape</td>
+            <td>-</td>
+            <td>'m' / 'circle'</td>
+            <td>仅作用于「+N」占位头像</td>
+          </tr>
         </table>
 
         <!-- ============ Alert ============ -->
@@ -738,25 +1768,58 @@ picker.addEventListener('ld-change', (event) =&gt; console.log(event.detail.valu
             仅剩 3 件，请尽快下单。
             <span slot="operation">去补货</span>
           </ld-alert>
-          <ld-alert theme="danger" title="支付失败">
-            银行卡余额不足，请更换支付方式。
-          </ld-alert>
+          <ld-alert theme="danger" title="支付失败"> 银行卡余额不足，请更换支付方式。 </ld-alert>
         </div>
         <table>
-          <tr><th>属性</th><th>类型</th><th>默认值</th><th>说明</th></tr>
-          <tr><td>theme</td><td>'info' | 'success' | 'warning' | 'danger'</td><td>'info'</td><td>主题</td></tr>
-          <tr><td>title</td><td>string</td><td>''</td><td>标题文案</td></tr>
-          <tr><td>show-icon</td><td>boolean</td><td>true</td><td>显示前置图标</td></tr>
-          <tr><td>closable</td><td>boolean</td><td>false</td><td>显示关闭按钮</td></tr>
+          <tr>
+            <th>属性</th>
+            <th>类型</th>
+            <th>默认值</th>
+            <th>说明</th>
+          </tr>
+          <tr>
+            <td>theme</td>
+            <td>'info' | 'success' | 'warning' | 'danger'</td>
+            <td>'info'</td>
+            <td>主题</td>
+          </tr>
+          <tr>
+            <td>title</td>
+            <td>string</td>
+            <td>''</td>
+            <td>标题文案</td>
+          </tr>
+          <tr>
+            <td>show-icon</td>
+            <td>boolean</td>
+            <td>true</td>
+            <td>显示前置图标</td>
+          </tr>
+          <tr>
+            <td>closable</td>
+            <td>boolean</td>
+            <td>false</td>
+            <td>显示关闭按钮</td>
+          </tr>
         </table>
         <h3>事件</h3>
         <table>
-          <tr><td>ld-close</td><td>-</td><td>点击关闭按钮</td></tr>
+          <tr>
+            <td>ld-close</td>
+            <td>-</td>
+            <td>点击关闭按钮</td>
+          </tr>
         </table>
         <h3>插槽</h3>
         <table>
-          <tr><td>默认</td><td>补充描述内容</td></tr>
-          <tr><td>operation</td><td>标题右侧的操作链接</td></tr>
+          <tr>
+            <td>默认</td>
+            <td>补充描述内容</td>
+          </tr>
+          <tr>
+            <td>operation</td>
+            <td>标题右侧的操作链接</td>
+          </tr>
         </table>
 
         <!-- ============ Loading ============ -->
@@ -766,14 +1829,37 @@ picker.addEventListener('ld-change', (event) =&gt; console.log(event.detail.valu
           <ld-loading size="l" text="加载中"></ld-loading>
         </div>
         <table>
-          <tr><th>属性</th><th>类型</th><th>默认值</th><th>说明</th></tr>
-          <tr><td>text</td><td>string</td><td>''</td><td>加载文案</td></tr>
-          <tr><td>size</td><td>'s' | 'm' | 'l'</td><td>'m'</td><td>尺寸</td></tr>
-          <tr><td>fullscreen</td><td>boolean</td><td>false</td><td>全屏遮罩模式</td></tr>
+          <tr>
+            <th>属性</th>
+            <th>类型</th>
+            <th>默认值</th>
+            <th>说明</th>
+          </tr>
+          <tr>
+            <td>text</td>
+            <td>string</td>
+            <td>''</td>
+            <td>加载文案</td>
+          </tr>
+          <tr>
+            <td>size</td>
+            <td>'s' | 'm' | 'l'</td>
+            <td>'m'</td>
+            <td>尺寸</td>
+          </tr>
+          <tr>
+            <td>fullscreen</td>
+            <td>boolean</td>
+            <td>false</td>
+            <td>全屏遮罩模式</td>
+          </tr>
         </table>
         <h3>插槽</h3>
         <table>
-          <tr><td>默认</td><td>被遮罩的内容（有内容时渲染遮罩层）</td></tr>
+          <tr>
+            <td>默认</td>
+            <td>被遮罩的内容（有内容时渲染遮罩层）</td>
+          </tr>
         </table>
 
         <!-- ============ Tooltip ============ -->
@@ -784,16 +1870,43 @@ picker.addEventListener('ld-change', (event) =&gt; console.log(event.detail.valu
           <ld-tooltip content="点击触发" trigger="click"><ld-button>点击</ld-button></ld-tooltip>
         </div>
         <table>
-          <tr><th>属性</th><th>类型</th><th>默认值</th><th>说明</th></tr>
-          <tr><td>content</td><td>string</td><td>''</td><td>提示文本</td></tr>
-          <tr><td>placement</td><td>'top' | 'bottom' | 'left' | 'right'</td><td>'top'</td><td>弹出方向</td></tr>
-          <tr><td>trigger</td><td>'hover' | 'click'</td><td>'hover'</td><td>触发方式</td></tr>
-          <tr><td>disabled</td><td>boolean</td><td>false</td><td>禁用提示</td></tr>
+          <tr>
+            <th>属性</th>
+            <th>类型</th>
+            <th>默认值</th>
+            <th>说明</th>
+          </tr>
+          <tr>
+            <td>content</td>
+            <td>string</td>
+            <td>''</td>
+            <td>提示文本</td>
+          </tr>
+          <tr>
+            <td>placement</td>
+            <td>'top' | 'bottom' | 'left' | 'right'</td>
+            <td>'top'</td>
+            <td>弹出方向</td>
+          </tr>
+          <tr>
+            <td>trigger</td>
+            <td>'hover' | 'click'</td>
+            <td>'hover'</td>
+            <td>触发方式</td>
+          </tr>
+          <tr>
+            <td>disabled</td>
+            <td>boolean</td>
+            <td>false</td>
+            <td>禁用提示</td>
+          </tr>
         </table>
 
         <!-- ============ Message ============ -->
         <h2 id="message">Message 全局提示</h2>
-        <p class="desc">纯 JS API，无需写标签。从模块导入 <code>message</code> 或 <code>showMessage</code>。</p>
+        <p class="desc">
+          纯 JS API，无需写标签。从模块导入 <code>message</code> 或 <code>showMessage</code>。
+        </p>
         <div class="demo">
           <ld-button onclick="window.__msg('success')">成功</ld-button>
           <ld-button onclick="window.__msg('warning')">警告</ld-button>
@@ -807,72 +1920,208 @@ message.warning({ content: '请注意', duration: 5000 });
 showMessage({ content: '自定义', type: 'info', duration: 0, closable: true });</code></pre>
         <h3>MessageOptions</h3>
         <table>
-          <tr><th>字段</th><th>类型</th><th>默认值</th><th>说明</th></tr>
-          <tr><td>content</td><td>string</td><td>必填</td><td>提示内容</td></tr>
-          <tr><td>type</td><td>'success' | 'warning' | 'danger' | 'info'</td><td>'info'</td><td>类型</td></tr>
-          <tr><td>duration</td><td>number</td><td>3000</td><td>自动关闭毫秒数，0 不关闭</td></tr>
-          <tr><td>closable</td><td>boolean</td><td>false</td><td>显示关闭按钮</td></tr>
+          <tr>
+            <th>字段</th>
+            <th>类型</th>
+            <th>默认值</th>
+            <th>说明</th>
+          </tr>
+          <tr>
+            <td>content</td>
+            <td>string</td>
+            <td>必填</td>
+            <td>提示内容</td>
+          </tr>
+          <tr>
+            <td>type</td>
+            <td>'success' | 'warning' | 'danger' | 'info'</td>
+            <td>'info'</td>
+            <td>类型</td>
+          </tr>
+          <tr>
+            <td>duration</td>
+            <td>number</td>
+            <td>3000</td>
+            <td>自动关闭毫秒数，0 不关闭</td>
+          </tr>
+          <tr>
+            <td>closable</td>
+            <td>boolean</td>
+            <td>false</td>
+            <td>显示关闭按钮</td>
+          </tr>
         </table>
 
         <!-- ============ Dialog ============ -->
         <h2 id="dialog">Dialog 对话框</h2>
         <p class="desc">居中弹出的模态浮层，宽度默认 480px，支持语义图标、遮罩点击与 ESC 关闭。</p>
         <div class="demo">
-          <ld-button variant="primary" onclick="document.getElementById('doc-dialog').open = true">打开对话框</ld-button>
-          <ld-button onclick="document.getElementById('doc-dialog-danger').open = true">删除确认</ld-button>
+          <ld-button variant="primary" onclick="document.getElementById('doc-dialog').open = true"
+            >打开对话框</ld-button
+          >
+          <ld-button onclick="document.getElementById('doc-dialog-danger').open = true"
+            >删除确认</ld-button
+          >
         </div>
         <pre><code>&lt;ld-dialog title="编辑资料" open&gt;
   正文内容
   &lt;div slot="footer"&gt;&lt;ld-button variant="primary"&gt;保存&lt;/ld-button&gt;&lt;/div&gt;
 &lt;/ld-dialog&gt;</code></pre>
         <table>
-          <tr><th>属性</th><th>类型</th><th>默认值</th><th>说明</th></tr>
-          <tr><td>open</td><td>boolean</td><td>false</td><td>是否打开</td></tr>
-          <tr><td>title</td><td>string</td><td>''</td><td>标题</td></tr>
-          <tr><td>theme</td><td>'' | 'info' | 'success' | 'warning' | 'danger'</td><td>''</td><td>标题前的语义图标</td></tr>
-          <tr><td>width</td><td>string</td><td>'480px'</td><td>对话框宽度</td></tr>
-          <tr><td>show-close</td><td>boolean</td><td>true</td><td>显示关闭图标</td></tr>
-          <tr><td>mask</td><td>boolean</td><td>true</td><td>显示遮罩</td></tr>
-          <tr><td>mask-closable</td><td>boolean</td><td>true</td><td>点击遮罩关闭</td></tr>
-          <tr><td>close-on-esc</td><td>boolean</td><td>true</td><td>允许 ESC 关闭</td></tr>
+          <tr>
+            <th>属性</th>
+            <th>类型</th>
+            <th>默认值</th>
+            <th>说明</th>
+          </tr>
+          <tr>
+            <td>open</td>
+            <td>boolean</td>
+            <td>false</td>
+            <td>是否打开</td>
+          </tr>
+          <tr>
+            <td>title</td>
+            <td>string</td>
+            <td>''</td>
+            <td>标题</td>
+          </tr>
+          <tr>
+            <td>theme</td>
+            <td>'' | 'info' | 'success' | 'warning' | 'danger'</td>
+            <td>''</td>
+            <td>标题前的语义图标</td>
+          </tr>
+          <tr>
+            <td>width</td>
+            <td>string</td>
+            <td>'480px'</td>
+            <td>对话框宽度</td>
+          </tr>
+          <tr>
+            <td>show-close</td>
+            <td>boolean</td>
+            <td>true</td>
+            <td>显示关闭图标</td>
+          </tr>
+          <tr>
+            <td>mask</td>
+            <td>boolean</td>
+            <td>true</td>
+            <td>显示遮罩</td>
+          </tr>
+          <tr>
+            <td>mask-closable</td>
+            <td>boolean</td>
+            <td>true</td>
+            <td>点击遮罩关闭</td>
+          </tr>
+          <tr>
+            <td>close-on-esc</td>
+            <td>boolean</td>
+            <td>true</td>
+            <td>允许 ESC 关闭</td>
+          </tr>
         </table>
         <h3>事件</h3>
         <table>
-          <tr><td>ld-open</td><td>-</td><td>打开时触发</td></tr>
-          <tr><td>ld-close</td><td>-</td><td>关闭（遮罩 / 图标 / ESC）时触发</td></tr>
+          <tr>
+            <td>ld-open</td>
+            <td>-</td>
+            <td>打开时触发</td>
+          </tr>
+          <tr>
+            <td>ld-close</td>
+            <td>-</td>
+            <td>关闭（遮罩 / 图标 / ESC）时触发</td>
+          </tr>
         </table>
         <h3>插槽</h3>
         <table>
-          <tr><td>默认 / footer</td><td>对话框正文 / 底部操作区</td></tr>
+          <tr>
+            <td>默认 / footer</td>
+            <td>对话框正文 / 底部操作区</td>
+          </tr>
         </table>
 
         <!-- ============ Drawer ============ -->
         <h2 id="drawer">Drawer 抽屉</h2>
         <div class="demo">
-          <ld-button variant="primary" onclick="document.getElementById('doc-drawer').open = true">打开抽屉</ld-button>
+          <ld-button variant="primary" onclick="document.getElementById('doc-drawer').open = true"
+            >打开抽屉</ld-button
+          >
         </div>
         <pre><code>&lt;ld-drawer title="标题" open&gt;
   内容
   &lt;div slot="footer"&gt;...&lt;/div&gt;
 &lt;/ld-drawer&gt;</code></pre>
         <table>
-          <tr><th>属性</th><th>类型</th><th>默认值</th><th>说明</th></tr>
-          <tr><td>open</td><td>boolean</td><td>false</td><td>是否打开</td></tr>
-          <tr><td>title</td><td>string</td><td>''</td><td>标题</td></tr>
-          <tr><td>placement</td><td>'left' | 'right'</td><td>'right'</td><td>滑出方向</td></tr>
-          <tr><td>size</td><td>string</td><td>'320px'</td><td>抽屉宽度</td></tr>
-          <tr><td>mask</td><td>boolean</td><td>true</td><td>显示遮罩</td></tr>
-          <tr><td>mask-closable</td><td>boolean</td><td>true</td><td>点击遮罩关闭</td></tr>
+          <tr>
+            <th>属性</th>
+            <th>类型</th>
+            <th>默认值</th>
+            <th>说明</th>
+          </tr>
+          <tr>
+            <td>open</td>
+            <td>boolean</td>
+            <td>false</td>
+            <td>是否打开</td>
+          </tr>
+          <tr>
+            <td>title</td>
+            <td>string</td>
+            <td>''</td>
+            <td>标题</td>
+          </tr>
+          <tr>
+            <td>placement</td>
+            <td>'left' | 'right'</td>
+            <td>'right'</td>
+            <td>滑出方向</td>
+          </tr>
+          <tr>
+            <td>size</td>
+            <td>string</td>
+            <td>'320px'</td>
+            <td>抽屉宽度</td>
+          </tr>
+          <tr>
+            <td>mask</td>
+            <td>boolean</td>
+            <td>true</td>
+            <td>显示遮罩</td>
+          </tr>
+          <tr>
+            <td>mask-closable</td>
+            <td>boolean</td>
+            <td>true</td>
+            <td>点击遮罩关闭</td>
+          </tr>
         </table>
         <h3>事件</h3>
         <table>
-          <tr><td>ld-open</td><td>-</td><td>打开时触发</td></tr>
-          <tr><td>ld-close</td><td>-</td><td>关闭（遮罩/图标/ESC）时触发</td></tr>
+          <tr>
+            <td>ld-open</td>
+            <td>-</td>
+            <td>打开时触发</td>
+          </tr>
+          <tr>
+            <td>ld-close</td>
+            <td>-</td>
+            <td>关闭（遮罩/图标/ESC）时触发</td>
+          </tr>
         </table>
         <h3>插槽</h3>
         <table>
-          <tr><td>默认</td><td>抽屉内容</td></tr>
-          <tr><td>footer</td><td>底部操作区</td></tr>
+          <tr>
+            <td>默认</td>
+            <td>抽屉内容</td>
+          </tr>
+          <tr>
+            <td>footer</td>
+            <td>底部操作区</td>
+          </tr>
         </table>
 
         <ld-drawer id="doc-drawer" title="文档示例抽屉">
@@ -882,22 +2131,42 @@ showMessage({ content: '自定义', type: 'info', duration: 0, closable: true })
           <p style="margin: 0">对话框内容区域。</p>
           <div slot="footer">
             <ld-button onclick="document.getElementById('doc-dialog').open = false">取消</ld-button>
-            <ld-button variant="primary" onclick="document.getElementById('doc-dialog').open = false">保存</ld-button>
+            <ld-button
+              variant="primary"
+              onclick="document.getElementById('doc-dialog').open = false"
+              >保存</ld-button
+            >
           </div>
         </ld-dialog>
         <ld-dialog id="doc-dialog-danger" title="确认删除" theme="danger" width="420px">
           删除后不可恢复，确定继续吗？
           <div slot="footer">
-            <ld-button onclick="document.getElementById('doc-dialog-danger').open = false">取消</ld-button>
-            <ld-button variant="primary" onclick="document.getElementById('doc-dialog-danger').open = false">确定删除</ld-button>
+            <ld-button onclick="document.getElementById('doc-dialog-danger').open = false"
+              >取消</ld-button
+            >
+            <ld-button
+              variant="primary"
+              onclick="document.getElementById('doc-dialog-danger').open = false"
+              >确定删除</ld-button
+            >
           </div>
         </ld-dialog>
 
         <!-- ============ 主题 ============ -->
         <h2 id="theme">深色模式</h2>
-        <p class="desc">令牌分浅色与深色两套，给 <code>&lt;html&gt;</code> 或任意祖先容器加上 <code>data-ld-theme="dark"</code> 即可整体换肤，无需改动任何组件用法。</p>
+        <p class="desc">
+          令牌分浅色与深色两套，给 <code>&lt;html&gt;</code> 或任意祖先容器加上
+          <code>data-ld-theme="dark"</code> 即可整体换肤，无需改动任何组件用法。
+        </p>
         <div class="demo">
-          <ld-button variant="primary" onclick="document.documentElement.dataset.ldTheme = document.documentElement.dataset.ldTheme === 'dark' ? '' : 'dark'">切换深色模式</ld-button>
+          <ld-button
+            variant="primary"
+            onclick="
+              document.documentElement.dataset.ldTheme =
+                document.documentElement.dataset.ldTheme === 'dark' ? '' : 'dark'
+            "
+            >切换深色模式</ld-button
+          >
         </div>
         <pre><code>&lt;html data-ld-theme="dark"&gt;
   ...
@@ -907,13 +2176,51 @@ showMessage({ content: '自定义', type: 'info', duration: 0, closable: true })
 document.documentElement.dataset.ldTheme = 'dark';</code></pre>
         <h3>令牌速查</h3>
         <table>
-          <tr><th>类别</th><th>示例</th><th>说明</th></tr>
-          <tr><td>色阶</td><td><code>--ld-brand-color-1</code> ~ <code>10</code></td><td>品牌 / 警告 / 错误 / 成功各 10 级，中性灰 14 级</td></tr>
-          <tr><td>语义色</td><td><code>--ld-brand-color</code>、<code>--ld-bg-color-container</code>、<code>--ld-text-color-primary</code></td><td>随主题切换自动变化</td></tr>
-          <tr><td>尺寸</td><td><code>--ld-size-1</code> ~ <code>16</code>、<code>--ld-height-s/m/l</code></td><td>2 / 4 / 6 … 72 的尺寸阶与控件高度</td></tr>
-          <tr><td>圆角</td><td><code>--ld-radius-default</code>、<code>--ld-radius-medium</code>、<code>--ld-radius-round</code></td><td>2 / 3 / 6 / 9 / 12 / 999</td></tr>
-          <tr><td>字阶</td><td><code>--ld-font-size-body-medium</code>、<code>--ld-line-height-title-medium</code></td><td>正文字号与行高成对提供</td></tr>
-          <tr><td>阴影</td><td><code>--ld-shadow-1</code> ~ <code>3</code></td><td>三级，每级三层叠加</td></tr>
+          <tr>
+            <th>类别</th>
+            <th>示例</th>
+            <th>说明</th>
+          </tr>
+          <tr>
+            <td>色阶</td>
+            <td><code>--ld-brand-color-1</code> ~ <code>10</code></td>
+            <td>品牌 / 警告 / 错误 / 成功各 10 级，中性灰 14 级</td>
+          </tr>
+          <tr>
+            <td>语义色</td>
+            <td>
+              <code>--ld-brand-color</code>、<code>--ld-bg-color-container</code>、<code
+                >--ld-text-color-primary</code
+              >
+            </td>
+            <td>随主题切换自动变化</td>
+          </tr>
+          <tr>
+            <td>尺寸</td>
+            <td><code>--ld-size-1</code> ~ <code>16</code>、<code>--ld-height-s/m/l</code></td>
+            <td>2 / 4 / 6 … 72 的尺寸阶与控件高度</td>
+          </tr>
+          <tr>
+            <td>圆角</td>
+            <td>
+              <code>--ld-radius-default</code>、<code>--ld-radius-medium</code>、<code
+                >--ld-radius-round</code
+              >
+            </td>
+            <td>2 / 3 / 6 / 9 / 12 / 999</td>
+          </tr>
+          <tr>
+            <td>字阶</td>
+            <td>
+              <code>--ld-font-size-body-medium</code>、<code>--ld-line-height-title-medium</code>
+            </td>
+            <td>正文字号与行高成对提供</td>
+          </tr>
+          <tr>
+            <td>阴影</td>
+            <td><code>--ld-shadow-1</code> ~ <code>3</code></td>
+            <td>三级，每级三层叠加</td>
+          </tr>
         </table>
         <ld-back-top></ld-back-top>
       </main>

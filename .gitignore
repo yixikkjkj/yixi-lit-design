@@ -14,3 +14,6 @@ npm-audit-cache/
 *.tgz
 
 my/
+
+# CDP 测试用的浏览器用户目录（本地临时产物）
+.workbuddy/cdp-profile*/

@@ -1,7 +1,7 @@
-import "./style.css"
-import { registerAlert } from "./register.js"
+import './style.css';
+import { registerAlert } from './register.js';
 
-registerAlert()
+registerAlert();
 
-export * from "./index.js"
-export * from "./register.js"
+export * from './index.js';
+export * from './register.js';

@@ -150,9 +150,9 @@ export class LdTooltip extends LdElement {
         ${
           this.visible && !this.disabled && this.content
             ? html`<span class=${popperClass} role="tooltip" id=${this.tooltipId}>
-              <span class="ld-tooltip__arrow"></span>
-              <span class="ld-tooltip__content">${this.content}</span>
-            </span>`
+                <span class="ld-tooltip__arrow"></span>
+                <span class="ld-tooltip__content">${this.content}</span>
+              </span>`
             : nothing
         }
       </span>

@@ -48,6 +48,17 @@
     color: var(--ld-text-placeholder);
   }
 
+  /* 日历图标固定在右侧，与设计稿一致（文本在左、图标在右） */
+  .ld-date-picker__icon {
+    flex-shrink: 0;
+    margin-left: auto;
+    color: var(--ld-text-color-secondary);
+  }
+  /* 有清空按钮时，清空按钮占据 margin-left:auto 的位置 */
+  .ld-date-picker__clear + .ld-date-picker__icon {
+    margin-left: 0;
+  }
+
   .ld-date-picker__clear {
     display: inline-flex;
     padding: 0;

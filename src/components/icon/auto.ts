@@ -1,7 +1,7 @@
-import "./style.css"
-import { registerIcon } from "./register.js"
+import './style.css';
+import { registerIcon } from './register.js';
 
-registerIcon()
+registerIcon();
 
-export * from "./index.js"
-export * from "./register.js"
+export * from './index.js';
+export * from './register.js';

@@ -1,7 +1,7 @@
-import "./style.css"
-import { registerSwitch } from "./register.js"
+import './style.css';
+import { registerSwitch } from './register.js';
 
-registerSwitch()
+registerSwitch();
 
-export * from "./index.js"
-export * from "./register.js"
+export * from './index.js';
+export * from './register.js';

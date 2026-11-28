@@ -1,7 +1,7 @@
-import "./style.css"
-import { registerBreadcrumb } from "./register.js"
+import './style.css';
+import { registerBreadcrumb } from './register.js';
 
-registerBreadcrumb()
+registerBreadcrumb();
 
-export * from "./index.js"
-export * from "./register.js"
+export * from './index.js';
+export * from './register.js';

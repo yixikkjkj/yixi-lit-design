@@ -1,8 +1,8 @@
-import { html, nothing } from "lit"
-import { property } from "lit/decorators.js"
-import { LdElement } from "../../base.js"
+import { html, nothing } from 'lit';
+import { property } from 'lit/decorators.js';
+import { LdElement } from '../../base.js';
 
-export type ProgressStatus = "" | "success" | "warning" | "danger"
+export type ProgressStatus = '' | 'success' | 'warning' | 'danger';
 
 /**
  * 进度条组件（线条型）。
@@ -16,43 +16,46 @@ export type ProgressStatus = "" | "success" | "warning" | "danger"
  */
 export class LdProgress extends LdElement {
   /** 百分比（0-100） */
-  @property({ type: Number }) percentage = 0
+  @property({ type: Number }) percentage = 0;
   /** 状态 */
-  @property({ type: String }) status: ProgressStatus = ""
+  @property({ type: String }) status: ProgressStatus = '';
   /** 线条宽度（px） */
-  @property({ type: Number, attribute: "stroke-width" }) strokeWidth = 6
+  @property({ type: Number, attribute: 'stroke-width' }) strokeWidth = 6;
   /** 是否显示文字 */
-  @property({ type: Boolean, attribute: "show-text" }) showText = true
+  @property({ type: Boolean, attribute: 'show-text' }) showText = true;
   /** 文字显示在进度条内部 */
-  @property({ type: Boolean, attribute: "text-inside" }) textInside = false
+  @property({ type: Boolean, attribute: 'text-inside' }) textInside = false;
 
   private get clamped(): number {
-    return Math.min(100, Math.max(0, this.percentage))
+    // NaN 会让 width: NaN% 失效，按 0 处理
+    if (!Number.isFinite(this.percentage)) return 0;
+    return Math.min(100, Math.max(0, this.percentage));
   }
 
   private get barClass(): string {
-    return [
-      "ld-progress__bar",
-      this.status ? `ld-progress__bar--${this.status}` : "",
-    ]
+    return ['ld-progress__bar', this.status ? `ld-progress__bar--${this.status}` : '']
       .filter(Boolean)
-      .join(" ")
+      .join(' ');
   }
 
   private renderText() {
-    if (!this.showText) return nothing
-    if (this.status === "success") {
-      return html`<span class="ld-progress__text ld-progress__text--success"><ld-icon name="check-line"></ld-icon></span>`
+    if (!this.showText) return nothing;
+    if (this.status === 'success') {
+      return html`<span class="ld-progress__text ld-progress__text--success"
+        ><ld-icon name="check-line"></ld-icon
+      ></span>`;
     }
-    if (this.status === "danger") {
-      return html`<span class="ld-progress__text ld-progress__text--danger"><ld-icon name="close-line"></ld-icon></span>`
+    if (this.status === 'danger') {
+      return html`<span class="ld-progress__text ld-progress__text--danger"
+        ><ld-icon name="close-line"></ld-icon
+      ></span>`;
     }
-    return html`<span class="ld-progress__text">${this.clamped}%</span>`
+    return html`<span class="ld-progress__text">${this.clamped}%</span>`;
   }
 
   render() {
-    const height = `${this.strokeWidth}px`
-    const barStyle = `width:${this.clamped}%;height:${height}`
+    const height = `${this.strokeWidth}px`;
+    const barStyle = `width:${this.clamped}%;height:${height}`;
     return html`
       <div class="ld-progress">
         <div class="ld-progress__track" style="height:${height}">
@@ -66,13 +69,12 @@ export class LdProgress extends LdElement {
         </div>
         ${this.textInside ? nothing : this.renderText()}
       </div>
-    `
+    `;
   }
 }
 
-
 declare global {
   interface HTMLElementTagNameMap {
-    "ld-progress": LdProgress
+    'ld-progress': LdProgress;
   }
 }

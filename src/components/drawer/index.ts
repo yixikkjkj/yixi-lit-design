@@ -93,9 +93,9 @@ export class LdDrawer extends LdElement {
         ${
           this.mask
             ? html`<div
-              class="ld-drawer__mask ${this.open ? 'is-open' : ''}"
-              @click=${this.onMaskClick}
-            ></div>`
+                class="ld-drawer__mask ${this.open ? 'is-open' : ''}"
+                @click=${this.onMaskClick}
+              ></div>`
             : nothing
         }
         <div
@@ -108,7 +108,12 @@ export class LdDrawer extends LdElement {
         >
           <div class="ld-drawer__header">
             <span class="ld-drawer__title">${this.title}</span>
-            <button type="button" class="ld-drawer__close" aria-label="关闭" @click=${this.requestClose}>
+            <button
+              type="button"
+              class="ld-drawer__close"
+              aria-label="关闭"
+              @click=${this.requestClose}
+            >
               <ld-icon name="close-line"></ld-icon>
             </button>
           </div>

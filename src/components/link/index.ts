@@ -1,9 +1,9 @@
-import { html, nothing } from "lit"
-import { property } from "lit/decorators.js"
-import { LdElement } from "../../base.js"
+import { html, nothing } from 'lit';
+import { property } from 'lit/decorators.js';
+import { LdElement } from '../../base.js';
 
-export type LinkVariant = "" | "primary" | "success" | "warning" | "danger"
-export type LinkUnderline = "hover" | "always" | "never"
+export type LinkVariant = '' | 'primary' | 'success' | 'warning' | 'danger';
+export type LinkUnderline = 'hover' | 'always' | 'never';
 
 /**
  * 文字链接组件。
@@ -20,45 +20,45 @@ export type LinkUnderline = "hover" | "always" | "never"
  */
 export class LdLink extends LdElement {
   /** 链接地址 */
-  @property({ type: String }) href = ""
+  @property({ type: String }) href = '';
   /** 原生 target 属性 */
-  @property({ type: String }) target = ""
+  @property({ type: String }) target = '';
   /** 链接类型 */
-  @property({ type: String }) variant: LinkVariant = ""
+  @property({ type: String }) variant: LinkVariant = '';
   /** 下划线显示时机 */
-  @property({ type: String }) underline: LinkUnderline = "hover"
+  @property({ type: String }) underline: LinkUnderline = 'hover';
   /** 是否禁用（渲染为 span，不可点击） */
-  @property({ type: Boolean }) disabled = false
+  @property({ type: Boolean }) disabled = false;
   /** 左侧图标（Remix Icon 名称） */
-  @property({ type: String }) icon = ""
+  @property({ type: String }) icon = '';
 
   private onClick(e: Event) {
     if (this.disabled) {
-      e.preventDefault()
-      e.stopPropagation()
-      return
+      e.preventDefault();
+      e.stopPropagation();
+      return;
     }
-    this.emit("ld-click")
+    this.emit('ld-click');
   }
 
   private renderInner() {
     return html`
       ${this.icon ? html`<ld-icon name=${this.icon}></ld-icon>` : nothing}
       <span class="ld-link__text"><slot></slot></span>
-    `
+    `;
   }
 
   render() {
     const classes = [
-      "ld-link",
-      this.variant ? `ld-link--${this.variant}` : "",
+      'ld-link',
+      this.variant ? `ld-link--${this.variant}` : '',
       `ld-link--underline-${this.underline}`,
-      this.disabled ? "is-disabled" : "",
+      this.disabled ? 'is-disabled' : '',
     ]
       .filter(Boolean)
-      .join(" ")
+      .join(' ');
     if (this.disabled) {
-      return html`<span class=${classes}>${this.renderInner()}</span>`
+      return html`<span class=${classes}>${this.renderInner()}</span>`;
     }
     return html`
       <a
@@ -69,13 +69,12 @@ export class LdLink extends LdElement {
       >
         ${this.renderInner()}
       </a>
-    `
+    `;
   }
 }
 
-
 declare global {
   interface HTMLElementTagNameMap {
-    "ld-link": LdLink
+    'ld-link': LdLink;
   }
 }

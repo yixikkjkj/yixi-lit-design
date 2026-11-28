@@ -36,8 +36,17 @@ export class LdInput extends LdElement {
   @property({ type: Boolean }) readonly = false;
   /** 是否可清空 */
   @property({ type: Boolean }) clearable = false;
-  /** 最大输入长度，设置后右下角显示字数统计 */
-  @property({ type: Number }) maxlength?: number;
+  /** 最大输入长度，设置后右下角显示字数统计（非法值按未设置处理） */
+  @property({
+    converter: {
+      fromAttribute: (value: string | null) => {
+        if (value === null || value.trim() === '') return undefined;
+        const n = Number(value);
+        return Number.isFinite(n) && n >= 0 ? n : undefined;
+      },
+    },
+  })
+  maxlength?: number;
   /** 原生表单字段名与所属表单 ID */
   @property({ type: String }) name = '';
   @property({ type: String }) form = '';

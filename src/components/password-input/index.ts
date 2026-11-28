@@ -1,6 +1,6 @@
-import { html } from "lit"
-import { state } from "lit/decorators.js"
-import { LdInput } from "../input/index.js"
+import { html } from 'lit';
+import { state } from 'lit/decorators.js';
+import { LdInput } from '../input/index.js';
 
 /**
  * 密码输入框组件，带可见性切换。
@@ -17,31 +17,30 @@ import { LdInput } from "../input/index.js"
  */
 export class LdPasswordInput extends LdInput {
   /** 密码是否可见 */
-  @state() private visible = false
+  @state() private visible = false;
 
   protected get inputType(): string {
-    return this.visible ? "text" : "password"
+    return this.visible ? 'text' : 'password';
   }
 
   private toggleVisible() {
-    if (this.disabled) return
-    this.visible = !this.visible
+    if (this.disabled) return;
+    this.visible = !this.visible;
   }
 
   protected renderSuffix() {
     return html`
       <ld-icon
         class="ld-input__password-toggle"
-        name=${this.visible ? "eye-line" : "eye-off-line"}
+        name=${this.visible ? 'eye-line' : 'eye-off-line'}
         @click=${this.toggleVisible}
       ></ld-icon>
-    `
+    `;
   }
 }
 
-
 declare global {
   interface HTMLElementTagNameMap {
-    "ld-password-input": LdPasswordInput
+    'ld-password-input': LdPasswordInput;
   }
 }

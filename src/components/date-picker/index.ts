@@ -28,6 +28,7 @@ function parseDate(value: string): Date | null {
 
 /**
  * 日期 / 日期区间选择器。
+ *
  * @fires ld-change - 单日返回 { value: string }，区间完成后返回 { value: [开始日期, 结束日期] }；区间清空返回 []。
  * @example
  * ```html
@@ -238,7 +239,9 @@ export class LdDatePicker extends LdElement {
             ? html`<div class="ld-date-picker__month-title">${year} 年 ${month + 1} 月</div>`
             : nothing
         }
-        <div class="ld-date-picker__weekdays">${WEEKDAYS.map((day) => html`<span>${day}</span>`)}</div>
+        <div class="ld-date-picker__weekdays">
+          ${WEEKDAYS.map((day) => html`<span>${day}</span>`)}
+        </div>
         <div class="ld-date-picker__grid" @mouseleave=${() => (this.hoverDate = '')}>
           ${this.getDayCells(year, month).map((cell) => {
             const date = formatDate(cell.year, cell.month, cell.day);
@@ -252,9 +255,17 @@ export class LdDatePicker extends LdElement {
             ]
               .filter(Boolean)
               .join(' ');
-            return html`<button type="button" class=${classes} aria-label=${date} aria-pressed=${selected}
-              @mouseenter=${() => (this.hoverDate = date)} @focus=${() => (this.hoverDate = date)}
-              @click=${() => this.onSelectDay(cell)}>${cell.day}</button>`;
+            return html`<button
+              type="button"
+              class=${classes}
+              aria-label=${date}
+              aria-pressed=${selected}
+              @mouseenter=${() => (this.hoverDate = date)}
+              @focus=${() => (this.hoverDate = date)}
+              @click=${() => this.onSelectDay(cell)}
+            >
+              ${cell.day}
+            </button>`;
           })}
         </div>
       </div>
@@ -277,47 +288,72 @@ export class LdDatePicker extends LdElement {
       .join(' ');
     return html`
       <div class=${classes} @keydown=${this.onKeydown}>
-        <div class="ld-date-picker__trigger" role="button" tabindex=${this.disabled ? -1 : 0}
-          aria-label=${placeholder} aria-expanded=${this.open} aria-disabled=${this.disabled} aria-haspopup="dialog"
-          @keydown=${this.onTriggerKeydown} @click=${this.toggleOpen}>
-          <ld-icon name="calendar-line"></ld-icon>
-          <span class=${
-            displayValue ? 'ld-date-picker__value' : 'ld-date-picker__placeholder'
-          }>${displayValue || placeholder}</span>
+        <div
+          class="ld-date-picker__trigger"
+          role="button"
+          tabindex=${this.disabled ? -1 : 0}
+          aria-label=${placeholder}
+          aria-expanded=${this.open}
+          aria-disabled=${this.disabled}
+          aria-haspopup="dialog"
+          @keydown=${this.onTriggerKeydown}
+          @click=${this.toggleOpen}
+        >
+          <span class=${displayValue ? 'ld-date-picker__value' : 'ld-date-picker__placeholder'}
+            >${displayValue || placeholder}</span
+          >
           ${
             this.clearable && !this.disabled && dates.length
-              ? html`<button type="button" class="ld-date-picker__clear" aria-label="清空日期" @click=${this.onClear}><ld-icon name="close-circle-fill"></ld-icon></button>`
+              ? html`<button
+                  type="button"
+                  class="ld-date-picker__clear"
+                  aria-label="清空日期"
+                  @click=${this.onClear}
+                >
+                  <ld-icon name="close-circle-fill"></ld-icon>
+                </button>`
               : nothing
           }
+          <ld-icon class="ld-date-picker__icon" name="calendar-line"></ld-icon>
         </div>
-        <div class="ld-date-picker__panel" role="dialog" aria-label=${
-          this.range ? '选择日期区间' : '选择日期'
-        }>
+        <div
+          class="ld-date-picker__panel"
+          role="dialog"
+          aria-label=${this.range ? '选择日期区间' : '选择日期'}
+        >
           <div class="ld-date-picker__header">
-            <button type="button" aria-label="上一年" @click=${() =>
-              this.shiftMonth(-12)}><ld-icon name="arrow-left-double-line"></ld-icon></button>
-            <button type="button" aria-label="上个月" @click=${() =>
-              this.shiftMonth(-1)}><ld-icon name="arrow-left-s-line"></ld-icon></button>
-            <span class="ld-date-picker__title">${
-              this.range ? '选择开始和结束日期' : `${this.viewYear} 年 ${this.viewMonth + 1} 月`
-            }</span>
-            <button type="button" aria-label="下个月" @click=${() =>
-              this.shiftMonth(1)}><ld-icon name="arrow-right-s-line"></ld-icon></button>
-            <button type="button" aria-label="下一年" @click=${() =>
-              this.shiftMonth(12)}><ld-icon name="arrow-right-double-line"></ld-icon></button>
+            <button type="button" aria-label="上一年" @click=${() => this.shiftMonth(-12)}>
+              <ld-icon name="arrow-left-double-line"></ld-icon>
+            </button>
+            <button type="button" aria-label="上个月" @click=${() => this.shiftMonth(-1)}>
+              <ld-icon name="arrow-left-s-line"></ld-icon>
+            </button>
+            <span class="ld-date-picker__title"
+              >${
+                this.range ? '选择开始和结束日期' : `${this.viewYear} 年 ${this.viewMonth + 1} 月`
+              }</span
+            >
+            <button type="button" aria-label="下个月" @click=${() => this.shiftMonth(1)}>
+              <ld-icon name="arrow-right-s-line"></ld-icon>
+            </button>
+            <button type="button" aria-label="下一年" @click=${() => this.shiftMonth(12)}>
+              <ld-icon name="arrow-right-double-line"></ld-icon>
+            </button>
           </div>
-          <div class="ld-date-picker__calendars">${this.renderCalendar(0)}${
-            this.range ? this.renderCalendar(1) : nothing
-          }</div>
+          <div class="ld-date-picker__calendars">
+            ${this.renderCalendar(0)}${this.range ? this.renderCalendar(1) : nothing}
+          </div>
           <div class="ld-date-picker__footer">
             ${
               this.range
-                ? html`<span class="ld-date-picker__hint" aria-live="polite">${
-                    this.rangeStart ? '请选择结束日期' : '请选择开始日期'
-                  }</span>`
+                ? html`<span class="ld-date-picker__hint" aria-live="polite"
+                    >${this.rangeStart ? '请选择结束日期' : '请选择开始日期'}</span
+                  >`
                 : nothing
             }
-            <button type="button" class="ld-date-picker__today-btn" @click=${this.onSelectToday}>今天</button>
+            <button type="button" class="ld-date-picker__today-btn" @click=${this.onSelectToday}>
+              今天
+            </button>
           </div>
         </div>
       </div>

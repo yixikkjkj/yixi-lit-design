@@ -1,7 +1,7 @@
-import "./style.css"
-import { registerTooltip } from "./register.js"
+import './style.css';
+import { registerTooltip } from './register.js';
 
-registerTooltip()
+registerTooltip();
 
-export * from "./index.js"
-export * from "./register.js"
+export * from './index.js';
+export * from './register.js';

@@ -1,7 +1,7 @@
-import "./style.css"
-import { registerPasswordInput } from "./register.js"
+import './style.css';
+import { registerPasswordInput } from './register.js';
 
-registerPasswordInput()
+registerPasswordInput();
 
-export * from "./index.js"
-export * from "./register.js"
+export * from './index.js';
+export * from './register.js';

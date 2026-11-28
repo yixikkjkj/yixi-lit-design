@@ -1,6 +1,6 @@
-import { svg, nothing } from "lit"
-import { property, state } from "lit/decorators.js"
-import { LdElement } from "../../base.js"
+import { svg, nothing } from 'lit';
+import { property, state } from 'lit/decorators.js';
+import { LdElement } from '../../base.js';
 import {
   getIconSource,
   registerIconLibrary,
@@ -8,10 +8,10 @@ import {
   type IconLibrary,
   type IconLibraryResolver,
   type IconSource,
-} from "./registry.js"
+} from './registry.js';
 
-export type { IconLibrary, IconLibraryResolver, IconSource }
-export { registerIconLibrary, unregisterIconLibrary }
+export type { IconLibrary, IconLibraryResolver, IconSource };
+export { registerIconLibrary, unregisterIconLibrary };
 
 /**
  * 图标组件，内联 SVG 渲染。
@@ -34,83 +34,76 @@ export { registerIconLibrary, unregisterIconLibrary }
  */
 export class LdIcon extends LdElement {
   /** 图标名称，对应 Remix Icon 图标名（无需 `ri-` 前缀） */
-  @property({ type: String }) name = ""
+  @property({ type: String }) name = '';
 
   /** 图标尺寸（px 或任意 CSS 长度），默认继承字体大小 */
-  @property({ type: String }) size = ""
+  @property({ type: String }) size = '';
 
   /** 图标颜色，默认继承文本颜色 */
-  @property({ type: String }) color = ""
+  @property({ type: String }) color = '';
 
   /**
    * 图标库名。默认（空）先查系统内联图标，再回落到 `remix` 库；
    * `system` 只用内联图标；其他值对应 `registerIconLibrary` 注册的库。
    */
-  @property({ type: String }) library = ""
+  @property({ type: String }) library = '';
 
-  @state() private svgSource: IconSource | null = null
+  @state() private svgSource: IconSource | null = null;
 
-  private loadToken = 0
-  private loadedKey = ""
+  private loadToken = 0;
+  private loadedKey = '';
 
   override willUpdate(): void {
-    const key = `${this.library}|${this.name}`
+    const key = `${this.library}|${this.name}`;
     if (key !== this.loadedKey) {
-      this.loadedKey = key
-      void this.resolveIcon()
+      this.loadedKey = key;
+      void this.resolveIcon();
     }
   }
 
   private async resolveIcon(): Promise<void> {
-    const token = ++this.loadToken
-    const result = getIconSource(this.library, this.name)
+    const token = ++this.loadToken;
+    const result = getIconSource(this.library, this.name);
     if (result === null) {
-      this.svgSource = null
-      return
+      this.svgSource = null;
+      return;
     }
     if (result instanceof Promise) {
-      this.svgSource = null
+      this.svgSource = null;
       try {
-        const source = await result
-        if (token === this.loadToken) this.svgSource = source
+        const source = await result;
+        if (token === this.loadToken) this.svgSource = source;
       } catch (error) {
-        console.warn(`[ld-icon] "${this.name}" 加载失败`, error)
+        console.warn(`[ld-icon] "${this.name}" 加载失败`, error);
       }
     } else {
-      this.svgSource = result
+      this.svgSource = result;
     }
   }
 
   override render() {
-    const size = this.size
-      ? /^\d+$/.test(this.size)
-        ? `${this.size}px`
-        : this.size
-      : ""
+    const size = this.size ? (/^\d+$/.test(this.size) ? `${this.size}px` : this.size) : '';
     const style = [
-      size ? `width:${size};height:${size}` : "",
-      this.color ? `color:${this.color}` : "",
+      size ? `width:${size};height:${size}` : '',
+      this.color ? `color:${this.color}` : '',
     ]
       .filter(Boolean)
-      .join(";")
-    const paths = this.svgSource?.paths
+      .join(';');
+    const paths = this.svgSource?.paths;
     return svg`<svg
       class="ld-icon__svg"
-      viewBox=${this.svgSource?.viewBox || "0 0 24 24"}
+      viewBox=${this.svgSource?.viewBox || '0 0 24 24'}
       style=${style || nothing}
       aria-hidden="true"
       focusable="false"
     >
-      ${paths
-        ? paths.map((d) => svg`<path fill="currentColor" d=${d}></path>`)
-        : nothing}
-    </svg>`
+      ${paths ? paths.map((d) => svg`<path fill="currentColor" d=${d}></path>`) : nothing}
+    </svg>`;
   }
 }
 
-
 declare global {
   interface HTMLElementTagNameMap {
-    "ld-icon": LdIcon
+    'ld-icon': LdIcon;
   }
 }

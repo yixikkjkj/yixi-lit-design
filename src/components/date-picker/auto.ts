@@ -1,7 +1,7 @@
-import "./style.css"
-import { registerDatePicker } from "./register.js"
+import './style.css';
+import { registerDatePicker } from './register.js';
 
-registerDatePicker()
+registerDatePicker();
 
-export * from "./index.js"
-export * from "./register.js"
+export * from './index.js';
+export * from './register.js';

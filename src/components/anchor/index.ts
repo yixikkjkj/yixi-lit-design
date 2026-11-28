@@ -1,9 +1,9 @@
-import { html, nothing } from "lit"
-import { property, state } from "lit/decorators.js"
-import { LdElement } from "../../base.js"
+import { html, nothing } from 'lit';
+import { property, state } from 'lit/decorators.js';
+import { LdElement } from '../../base.js';
 
 /** 滚动定位判定的顶部偏移量（px） */
-const SCROLL_OFFSET = 100
+const SCROLL_OFFSET = 100;
 
 /**
  * 锚点导航项，作为 ld-anchor 的子级使用，可嵌套实现多级缩进。
@@ -18,39 +18,39 @@ const SCROLL_OFFSET = 100
  */
 export class LdAnchorLink extends LdElement {
   /** 目标锚点，#xxx 形式 */
-  @property({ type: String }) href = ""
+  @property({ type: String }) href = '';
   /** 链接文本 */
-  @property({ type: String }) label = ""
+  @property({ type: String }) label = '';
   /** 是否为当前高亮项（由 ld-anchor 维护） */
-  @property({ type: Boolean }) active = false
+  @property({ type: Boolean }) active = false;
 
   private onClick(e: Event) {
-    e.preventDefault()
-    const target = this.getTarget()
-    target?.scrollIntoView({ behavior: "smooth", block: "start" })
-    this.emit("ld-change", { href: this.href })
+    e.preventDefault();
+    const target = this.getTarget();
+    target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    this.emit('ld-change', { href: this.href });
   }
 
   /** 获取 href 对应的目标元素 */
   getTarget(): Element | null {
-    if (!this.href) return null
+    if (!this.href) return null;
     try {
-      return document.querySelector(this.href)
+      return document.querySelector(this.href);
     } catch {
-      return null
+      return null;
     }
   }
 
   render() {
     return html`
       <a
-        class="ld-anchor-link__title ${this.active ? "is-active" : ""}"
+        class="ld-anchor-link__title ${this.active ? 'is-active' : ''}"
         href=${this.href || nothing}
         @click=${this.onClick}
       >
         ${this.label}<slot></slot>
       </a>
-    `
+    `;
   }
 }
 
@@ -72,83 +72,81 @@ export class LdAnchorLink extends LdElement {
  */
 export class LdAnchor extends LdElement {
   /** 当前高亮锚点的 href */
-  @state() private activeHref = ""
+  @state() private activeHref = '';
 
   connectedCallback() {
-    super.connectedCallback()
-    window.addEventListener("scroll", this.onScroll, { passive: true })
-    this.addEventListener("ld-change", this.onLinkChange)
+    super.connectedCallback();
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+    this.addEventListener('ld-change', this.onLinkChange);
   }
 
   disconnectedCallback() {
-    window.removeEventListener("scroll", this.onScroll)
-    this.removeEventListener("ld-change", this.onLinkChange)
-    super.disconnectedCallback()
+    window.removeEventListener('scroll', this.onScroll);
+    this.removeEventListener('ld-change', this.onLinkChange);
+    super.disconnectedCallback();
   }
 
   firstUpdated() {
-    const links = this.getLinks()
+    const links = this.getLinks();
     if (!this.activeHref && links.length) {
-      this.activeHref = links[0].href
+      this.activeHref = links[0].href;
     }
-    this.onScroll()
+    this.onScroll();
   }
 
   updated() {
-    this.syncActive()
-    this.updateInk()
+    this.syncActive();
+    this.updateInk();
   }
 
   private getLinks(): LdAnchorLink[] {
-    return Array.from(this.querySelectorAll("ld-anchor-link"))
+    return Array.from(this.querySelectorAll('ld-anchor-link'));
   }
 
   private onLinkChange = (e: Event) => {
-    const { href } = (e as CustomEvent<{ href: string }>).detail
+    const { href } = (e as CustomEvent<{ href: string }>).detail;
     if (href && href !== this.activeHref) {
-      this.activeHref = href
+      this.activeHref = href;
     }
-  }
+  };
 
   private onScroll = () => {
-    const links = this.getLinks()
-    let current = ""
+    const links = this.getLinks();
+    let current = '';
     for (const link of links) {
-      const el = link.getTarget()
+      const el = link.getTarget();
       if (el && el.getBoundingClientRect().top <= SCROLL_OFFSET) {
-        current = link.href
+        current = link.href;
       }
     }
     if (!current && links.length) {
-      const first = links[0].getTarget()
+      const first = links[0].getTarget();
       // 尚未滚动到第一个锚点前，保持第一项高亮
-      current = first ? links[0].href : this.activeHref
+      current = first ? links[0].href : this.activeHref;
     }
     if (current && current !== this.activeHref) {
-      this.activeHref = current
+      this.activeHref = current;
     }
-  }
+  };
 
   private syncActive() {
     for (const link of this.getLinks()) {
-      link.active = link.href === this.activeHref
+      link.active = link.href === this.activeHref;
     }
   }
 
   /** 移动左侧竖线指示块到当前高亮项 */
   private updateInk() {
-    const ink = this.querySelector<HTMLElement>(".ld-anchor__ink")
-    if (!ink) return
-    const activeLink = this.getLinks().find((l) => l.href === this.activeHref)
-    const title = activeLink?.querySelector<HTMLElement>(
-      ".ld-anchor-link__title",
-    )
+    const ink = this.querySelector<HTMLElement>('.ld-anchor__ink');
+    if (!ink) return;
+    const activeLink = this.getLinks().find((l) => l.href === this.activeHref);
+    const title = activeLink?.querySelector<HTMLElement>('.ld-anchor-link__title');
     if (activeLink && title) {
-      ink.style.opacity = "1"
-      ink.style.transform = `translateY(${title.offsetTop}px)`
-      ink.style.height = `${title.offsetHeight}px`
+      ink.style.opacity = '1';
+      ink.style.transform = `translateY(${title.offsetTop}px)`;
+      ink.style.height = `${title.offsetHeight}px`;
     } else {
-      ink.style.opacity = "0"
+      ink.style.opacity = '0';
     }
   }
 
@@ -156,14 +154,13 @@ export class LdAnchor extends LdElement {
     return html`
       <div class="ld-anchor__rail"><span class="ld-anchor__ink"></span></div>
       <slot></slot>
-    `
+    `;
   }
 }
 
-
 declare global {
   interface HTMLElementTagNameMap {
-    "ld-anchor": LdAnchor
-    "ld-anchor-link": LdAnchorLink
+    'ld-anchor': LdAnchor;
+    'ld-anchor-link': LdAnchorLink;
   }
 }

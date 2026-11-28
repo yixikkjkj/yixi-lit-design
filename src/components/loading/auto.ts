@@ -1,7 +1,7 @@
-import "./style.css"
-import { registerLoading } from "./register.js"
+import './style.css';
+import { registerLoading } from './register.js';
 
-registerLoading()
+registerLoading();
 
-export * from "./index.js"
-export * from "./register.js"
+export * from './index.js';
+export * from './register.js';

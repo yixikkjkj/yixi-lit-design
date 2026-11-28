@@ -1,7 +1,7 @@
-import "./style.css"
-import { registerBackTop } from "./register.js"
+import './style.css';
+import { registerBackTop } from './register.js';
 
-registerBackTop()
+registerBackTop();
 
-export * from "./index.js"
-export * from "./register.js"
+export * from './index.js';
+export * from './register.js';

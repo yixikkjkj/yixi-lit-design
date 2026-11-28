@@ -402,7 +402,9 @@ td:first-child {
   margin: 0;
   color: var(--ld-text-secondary);
   border-top: 1px dashed var(--ld-border-color-light);
-  font: 12px/1.7 Consolas, monospace;
+  font:
+    12px/1.7 Consolas,
+    monospace;
   overflow-wrap: anywhere;
 }
 

@@ -8,8 +8,10 @@
   .ld-tooltip__popper {
     position: absolute;
     z-index: var(--ld-z-tooltip);
-    background: var(--ld-text-primary);
-    color: var(--ld-text-on-primary);
+    /* 用专门的反色令牌，不要拿 --ld-text-primary 当背景：
+     * 它在深色主题下是浅色，会造成白底白字（对比度 1.23:1） */
+    background: var(--ld-tooltip-bg);
+    color: var(--ld-tooltip-text);
     padding: var(--ld-space-xs) var(--ld-space-s);
     font-size: var(--ld-font-size-s);
     line-height: 1.5;

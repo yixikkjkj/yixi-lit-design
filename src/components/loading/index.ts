@@ -1,8 +1,8 @@
-import { html, nothing } from "lit"
-import { property, state } from "lit/decorators.js"
-import { LdElement } from "../../base.js"
+import { html, nothing } from 'lit';
+import { property, state } from 'lit/decorators.js';
+import { LdElement } from '../../base.js';
 
-export type LoadingSize = "s" | "m" | "l"
+export type LoadingSize = 's' | 'm' | 'l';
 
 /**
  * 加载组件，支持包裹内容、独立图标与全屏遮罩三种用法。
@@ -17,33 +17,29 @@ export type LoadingSize = "s" | "m" | "l"
  */
 export class LdLoading extends LdElement {
   /** 加载文案 */
-  @property({ type: String }) text = ""
+  @property({ type: String }) text = '';
   /** 尺寸 */
-  @property({ type: String }) size: LoadingSize = "m"
+  @property({ type: String }) size: LoadingSize = 'm';
   /** 全屏遮罩模式 */
-  @property({ type: Boolean }) fullscreen = false
+  @property({ type: Boolean }) fullscreen = false;
 
-  @state() private hasContent = false
+  @state() private hasContent = false;
 
   protected slottedContentChanged() {
-    this.hasContent = this.slotHasContent()
+    this.hasContent = this.slotHasContent();
   }
 
   private renderSpinner() {
     const classes = [
-      "ld-loading__spinner",
-      this.size !== "m" ? `ld-loading__spinner--${this.size}` : "",
+      'ld-loading__spinner',
+      this.size !== 'm' ? `ld-loading__spinner--${this.size}` : '',
     ]
       .filter(Boolean)
-      .join(" ")
+      .join(' ');
     return html`
       <span class=${classes} aria-hidden="true"></span>
-      ${
-        this.text
-          ? html`<span class="ld-loading__text">${this.text}</span>`
-          : nothing
-      }
-    `
+      ${this.text ? html`<span class="ld-loading__text">${this.text}</span>` : nothing}
+    `;
   }
 
   render() {
@@ -52,7 +48,7 @@ export class LdLoading extends LdElement {
         <div class="ld-loading__mask ld-loading__mask--fullscreen">
           <div class="ld-loading__indicator">${this.renderSpinner()}</div>
         </div>
-      `
+      `;
     }
     if (!this.hasContent) {
       return html`
@@ -60,7 +56,7 @@ export class LdLoading extends LdElement {
           <slot></slot>
           <span class="ld-loading__indicator">${this.renderSpinner()}</span>
         </span>
-      `
+      `;
     }
     return html`
       <div class="ld-loading">
@@ -69,13 +65,12 @@ export class LdLoading extends LdElement {
           <div class="ld-loading__indicator">${this.renderSpinner()}</div>
         </div>
       </div>
-    `
+    `;
   }
 }
 
-
 declare global {
   interface HTMLElementTagNameMap {
-    "ld-loading": LdLoading
+    'ld-loading': LdLoading;
   }
 }

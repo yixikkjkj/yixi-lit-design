@@ -117,9 +117,9 @@ export class LdDialog extends LdElement {
         ${
           this.mask
             ? html`<div
-              class="ld-dialog__mask ${this.open ? 'is-open' : ''}"
-              @click=${this.onMaskClick}
-            ></div>`
+                class="ld-dialog__mask ${this.open ? 'is-open' : ''}"
+                @click=${this.onMaskClick}
+              ></div>`
             : nothing
         }
         <div
@@ -134,22 +134,22 @@ export class LdDialog extends LdElement {
             ${
               this.theme
                 ? html`<ld-icon
-                  class="ld-dialog__icon"
-                  name=${THEME_ICONS[this.theme] ?? THEME_ICONS.info}
-                ></ld-icon>`
+                    class="ld-dialog__icon"
+                    name=${THEME_ICONS[this.theme] ?? THEME_ICONS.info}
+                  ></ld-icon>`
                 : nothing
             }
             <span class="ld-dialog__title">${this.title}</span>
             ${
               this.showClose
                 ? html`<button
-                  type="button"
-                  class="ld-dialog__close"
-                  aria-label="关闭"
-                  @click=${this.requestClose}
-                >
-                  <ld-icon name="close-line"></ld-icon>
-                </button>`
+                    type="button"
+                    class="ld-dialog__close"
+                    aria-label="关闭"
+                    @click=${this.requestClose}
+                  >
+                    <ld-icon name="close-line"></ld-icon>
+                  </button>`
                 : nothing
             }
           </div>

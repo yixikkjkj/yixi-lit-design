@@ -1,10 +1,10 @@
-import { html, nothing } from "lit"
-import { property, state } from "lit/decorators.js"
-import { LdElement } from "../../base.js"
+import { html, nothing } from 'lit';
+import { property, state } from 'lit/decorators.js';
+import { LdElement } from '../../base.js';
 
-export type DropdownTrigger = "click" | "hover"
-export type DropdownPlacement = "bottom-start" | "bottom-end" | "top-start" | "top-end"
-export type DropdownItemVariant = "" | "error"
+export type DropdownTrigger = 'click' | 'hover';
+export type DropdownPlacement = 'bottom-start' | 'bottom-end' | 'top-start' | 'top-end';
+export type DropdownItemVariant = '' | 'error';
 
 /**
  * 下拉菜单项，需配合 ld-dropdown 使用。
@@ -20,42 +20,42 @@ export type DropdownItemVariant = "" | "error"
  */
 export class LdDropdownItem extends LdElement {
   /** 菜单项的值 */
-  @property({ type: String }) value = ""
+  @property({ type: String }) value = '';
   /** 左侧图标名（Remix Icon，不带 ri- 前缀） */
-  @property({ type: String }) icon = ""
+  @property({ type: String }) icon = '';
   /** 是否为危险项（红色文案） */
-  @property({ type: String }) variant: DropdownItemVariant = ""
+  @property({ type: String }) variant: DropdownItemVariant = '';
   /** 是否禁用 */
-  @property({ type: Boolean }) disabled = false
+  @property({ type: Boolean }) disabled = false;
   /** 是否在下方显示分割线 */
-  @property({ type: Boolean }) divider = false
+  @property({ type: Boolean }) divider = false;
 
   private onClick() {
-    if (this.disabled) return
-    this.emit("ld-select", { value: this.value })
+    if (this.disabled) return;
+    this.emit('ld-select', { value: this.value });
   }
 
   render() {
     const classes = [
-      "ld-dropdown__item",
-      this.variant ? `ld-dropdown__item--${this.variant}` : "",
-      this.divider ? "is-divider" : "",
-      this.disabled ? "is-disabled" : "",
+      'ld-dropdown__item',
+      this.variant ? `ld-dropdown__item--${this.variant}` : '',
+      this.divider ? 'is-divider' : '',
+      this.disabled ? 'is-disabled' : '',
     ]
       .filter(Boolean)
-      .join(" ")
+      .join(' ');
 
     return html`
       <div
         class=${classes}
         role="menuitem"
-        aria-disabled=${this.disabled ? "true" : "false"}
+        aria-disabled=${this.disabled ? 'true' : 'false'}
         @click=${this.onClick}
       >
         ${this.icon ? html`<ld-icon name=${this.icon}></ld-icon>` : nothing}
         <span class="ld-dropdown__label"><slot></slot></span>
       </div>
-    `
+    `;
   }
 }
 
@@ -77,82 +77,78 @@ export class LdDropdownItem extends LdElement {
  */
 export class LdDropdown extends LdElement {
   /** 触发方式 */
-  @property({ type: String }) trigger: DropdownTrigger = "click"
+  @property({ type: String }) trigger: DropdownTrigger = 'click';
   /** 弹出位置 */
-  @property({ type: String }) placement: DropdownPlacement = "bottom-start"
+  @property({ type: String }) placement: DropdownPlacement = 'bottom-start';
   /** 是否禁用 */
-  @property({ type: Boolean }) disabled = false
+  @property({ type: Boolean }) disabled = false;
 
   /** 面板是否展开 */
-  @state() private open = false
+  @state() private open = false;
 
-  private closeTimer?: number
+  private closeTimer?: number;
 
   disconnectedCallback() {
-    super.disconnectedCallback()
-    this.clearTimer()
-    document.removeEventListener("click", this.onDocumentClick, true)
+    super.disconnectedCallback();
+    this.clearTimer();
+    document.removeEventListener('click', this.onDocumentClick, true);
   }
 
   private clearTimer() {
     if (this.closeTimer !== undefined) {
-      clearTimeout(this.closeTimer)
-      this.closeTimer = undefined
+      clearTimeout(this.closeTimer);
+      this.closeTimer = undefined;
     }
   }
 
   private setOpen(open: boolean) {
-    if (this.open === open) return
-    this.open = open
+    if (this.open === open) return;
+    this.open = open;
     if (open) {
-      document.addEventListener("click", this.onDocumentClick, true)
+      document.addEventListener('click', this.onDocumentClick, true);
     } else {
-      document.removeEventListener("click", this.onDocumentClick, true)
+      document.removeEventListener('click', this.onDocumentClick, true);
     }
   }
 
   private onTriggerClick = () => {
-    if (this.disabled || this.trigger !== "click") return
-    this.setOpen(!this.open)
-  }
+    if (this.disabled || this.trigger !== 'click') return;
+    this.setOpen(!this.open);
+  };
 
   private onMouseEnter = () => {
-    if (this.disabled || this.trigger !== "hover") return
-    this.clearTimer()
-    this.setOpen(true)
-  }
+    if (this.disabled || this.trigger !== 'hover') return;
+    this.clearTimer();
+    this.setOpen(true);
+  };
 
   private onMouseLeave = () => {
-    if (this.trigger !== "hover") return
-    this.clearTimer()
-    this.closeTimer = window.setTimeout(() => this.setOpen(false), 100)
-  }
+    if (this.trigger !== 'hover') return;
+    this.clearTimer();
+    this.closeTimer = window.setTimeout(() => this.setOpen(false), 100);
+  };
 
   private onDocumentClick = (e: Event) => {
     if (!this.contains(e.target as Node)) {
-      this.setOpen(false)
+      this.setOpen(false);
     }
-  }
+  };
 
   private onKeydown = (e: KeyboardEvent) => {
-    if (e.key === "Escape" && this.open) {
-      this.setOpen(false)
+    if (e.key === 'Escape' && this.open) {
+      this.setOpen(false);
     }
-  }
+  };
 
   /** 选中菜单项后自动收起面板 */
   private onSelect = () => {
-    this.setOpen(false)
-  }
+    this.setOpen(false);
+  };
 
   render() {
-    const classes = [
-      "ld-dropdown",
-      this.open ? "is-open" : "",
-      this.disabled ? "is-disabled" : "",
-    ]
+    const classes = ['ld-dropdown', this.open ? 'is-open' : '', this.disabled ? 'is-disabled' : '']
       .filter(Boolean)
-      .join(" ")
+      .join(' ');
 
     return html`
       <span
@@ -172,14 +168,13 @@ export class LdDropdown extends LdElement {
           <slot></slot>
         </div>
       </span>
-    `
+    `;
   }
 }
 
-
 declare global {
   interface HTMLElementTagNameMap {
-    "ld-dropdown": LdDropdown
-    "ld-dropdown-item": LdDropdownItem
+    'ld-dropdown': LdDropdown;
+    'ld-dropdown-item': LdDropdownItem;
   }
 }

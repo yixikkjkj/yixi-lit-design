@@ -309,6 +309,12 @@
     --ld-mask-disabled: rgba(255, 255, 255, 0.6);
     --ld-mask-background: rgba(255, 255, 255, 0.96);
 
+    /* 反色浮层（Tooltip 等需要与页面形成强对比的气泡）
+     * 注意不要用 --ld-text-primary 当背景：它在深色主题下会变成浅色，
+     * 导致白底白字。这里显式给出两套值，深色主题取反。 */
+    --ld-tooltip-bg: var(--ld-gray-color-14);
+    --ld-tooltip-text: #ffffff;
+
     /* 滚动条 */
     --ld-scrollbar-color: rgba(0, 0, 0, 0.1);
     --ld-scrollbar-hover-color: rgba(0, 0, 0, 0.3);
@@ -494,6 +500,10 @@
     --ld-mask-active: rgba(0, 0, 0, 0.4);
     --ld-mask-disabled: rgba(0, 0, 0, 0.6);
     --ld-mask-background: rgba(36, 36, 36, 0.96);
+
+    /* 深色主题下反色浮层取反：浅底深字，保证与暗色页面形成对比 */
+    --ld-tooltip-bg: var(--ld-gray-color-1);
+    --ld-tooltip-text: var(--ld-gray-color-14);
 
     --ld-scrollbar-color: rgba(255, 255, 255, 0.1);
     --ld-scrollbar-hover-color: rgba(255, 255, 255, 0.3);

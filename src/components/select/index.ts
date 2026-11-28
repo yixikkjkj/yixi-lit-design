@@ -2,6 +2,7 @@ import { html, nothing } from 'lit';
 import { property, query, state } from 'lit/decorators.js';
 import { LdElement } from '../../base.js';
 import { FormAssociated } from '../../form.js';
+import { positionPopup, resetPopup } from '../../popup.js';
 import type { InputSize } from '../input/index.js';
 
 /**
@@ -117,6 +118,8 @@ export class LdSelect extends LdElement {
   disconnectedCallback() {
     super.disconnectedCallback();
     document.removeEventListener('click', this.onDocumentClick);
+    window.removeEventListener('resize', this.onViewportChange);
+    window.removeEventListener('scroll', this.onViewportChange, true);
     this.form.destroy();
   }
 
@@ -156,12 +159,35 @@ export class LdSelect extends LdElement {
     const options = this.options;
     const selected = options.findIndex((o) => o.selected);
     this.activeIndex = selected >= 0 ? selected : options.findIndex((o) => !o.disabled);
+    // 等面板渲染出来（有了尺寸）再定位
+    this.updateComplete.then(() => this.syncPanelPosition());
+    window.addEventListener('resize', this.onViewportChange);
+    window.addEventListener('scroll', this.onViewportChange, true);
   }
+
+  /** 把面板固定在视口坐标，绕开 overflow 祖先的裁剪 */
+  private syncPanelPosition() {
+    const panel = this.querySelector<HTMLElement>('.ld-select__panel');
+    if (!panel) return;
+    if (!this.open || !this.trigger) {
+      resetPopup(panel);
+      return;
+    }
+    positionPopup({ trigger: this.trigger, panel });
+  }
+
+  private onViewportChange = () => {
+    if (this.open) this.syncPanelPosition();
+  };
 
   private closePanel(focusTrigger = false) {
     if (!this.open) return;
     this.open = false;
     this.activeIndex = -1;
+    const panel = this.querySelector<HTMLElement>('.ld-select__panel');
+    if (panel) resetPopup(panel);
+    window.removeEventListener('resize', this.onViewportChange);
+    window.removeEventListener('scroll', this.onViewportChange, true);
     if (focusTrigger) this.trigger?.focus();
   }
 
@@ -285,7 +311,11 @@ export class LdSelect extends LdElement {
           </span>
           ${
             showClear
-              ? html`<ld-icon class="ld-select__clear" name="close-circle-fill" @click=${this.onClear}></ld-icon>`
+              ? html`<ld-icon
+                  class="ld-select__clear"
+                  name="close-circle-fill"
+                  @click=${this.onClear}
+                ></ld-icon>`
               : html`<ld-icon class="ld-select__arrow" name="arrow-down-s-line"></ld-icon>`
           }
         </button>

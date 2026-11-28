@@ -22,6 +22,18 @@ export class LdTab extends LdElement {
   /** 是否禁用该页签 */
   @property({ type: Boolean }) disabled = false;
 
+  /**
+   * 通知父级 ld-tabs 重新渲染导航。
+   *
+   * 父级的 MutationObserver 只能看到 attribute 变化，直接改 property
+   * （`tab.label = 'x'`）不会触发；这里主动通知，让两条路径都能生效。
+   */
+  protected updated(changed: Map<string, unknown>) {
+    if (!changed.has('label') && !changed.has('name') && !changed.has('disabled')) return;
+    const tabs = this.closest('ld-tabs') as LdTabs | null;
+    if (tabs) tabs.requestUpdate();
+  }
+
   render() {
     return html`<slot></slot>`;
   }

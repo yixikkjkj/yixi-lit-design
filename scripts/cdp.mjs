@@ -1,7 +1,7 @@
 // CDP 驱动：通过已开放的调试端口在真实浏览器里跑页面，无需任何提权。
 //
 // 两种用法：
-//   1) 命令行：node scripts/cdp.mjs <url> [--eval-file=path] [--shot=path] [--port=21222]
+//   1) 命令行：node scripts/cdp.mjs <url> [--eval-file=path] [--shot=path] [--port=9222]
 //   2) 模块：  import { runPage, cdpVersion } from './cdp.mjs'
 //
 // 设计要点：
@@ -10,8 +10,10 @@
 // - 优先复用已有的 about:blank 标签页；自己创建的标签页在结束时关闭，
 //   不会在用户标签栏里留垃圾，也不会劫持用户正在看的页面。
 import { readFile, writeFile } from 'node:fs/promises';
+import { pathToFileURL } from 'node:url';
 
-const DEFAULT_PORT = Number(process.env.CDP_PORT ?? 21222);
+// 默认 9222：避免连到用户日常使用的浏览器实例（那会污染/劫持用户标签页）
+const DEFAULT_PORT = Number(process.env.CDP_PORT ?? 9222);
 
 class Session {
   constructor(ws) {
@@ -79,7 +81,14 @@ export async function cdpVersion(port = DEFAULT_PORT) {
  * @returns {Promise<unknown>} 注入脚本的返回值（已按值序列化）
  */
 export async function runPage(url, options = {}) {
-  const { expression, shotPath, port = DEFAULT_PORT, settle = 400 } = options;
+  const {
+    expression,
+    shotPath,
+    port = DEFAULT_PORT,
+    settle = 400,
+    width = 1280,
+    height = 900,
+  } = options;
 
   const version = await cdpJson(port, '/json/version');
   const browser = await connect(version.webSocketDebuggerUrl);
@@ -107,6 +116,16 @@ export async function runPage(url, options = {}) {
   });
 
   try {
+    // 固定视口尺寸：浏览器默认窗口大小会随环境变化，测试依赖视口的结果必须可复现
+    await page
+      .send('Emulation.setDeviceMetricsOverride', {
+        width,
+        height,
+        deviceScaleFactor: 1,
+        mobile: false,
+      })
+      .catch(() => {});
+
     const loaded = page.once('Page.loadEventFired').catch(() => {});
     await page.send('Page.navigate', { url });
     await loaded;
@@ -145,8 +164,11 @@ export async function runPage(url, options = {}) {
 // ---------------------------------------------------------------
 // 命令行入口
 // ---------------------------------------------------------------
-const isCli = process.argv[1] && /cdp\.mjs$/.test(process.argv[1].replace(/\\/g, '/'));
-if (isCli) {
+// 判断是否作为脚本直接运行：比较真实路径，避免被 import 时误判
+const invokedDirectly =
+  process.argv[1] !== undefined &&
+  import.meta.url === pathToFileURL(process.argv[1]).href;
+if (invokedDirectly) {
   const args = process.argv.slice(2);
   const url = args.find((a) => !a.startsWith('--'));
   const opt = (n) =>
@@ -158,7 +180,7 @@ if (isCli) {
 
   if (!url) {
     console.error(
-      'usage: node scripts/cdp.mjs <url> [--eval-file=path] [--shot=path] [--port=21222]',
+      'usage: node scripts/cdp.mjs <url> [--eval-file=path] [--shot=path] [--port=9222]',
     );
     process.exit(2);
   }

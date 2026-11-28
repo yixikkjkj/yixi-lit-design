@@ -96,6 +96,8 @@
 
   /* 下拉面板：圆角 6 / 内边距 6 / 两级阴影，与设计稿一致 */
   .ld-select__panel {
+    /* 默认绝对定位；打开后由 JS 改写成 fixed 并给出视口坐标，
+     * 以便在 overflow:hidden/auto 祖先中不被裁剪 */
     position: absolute;
     top: calc(100% + var(--ld-space-xs));
     left: 0;
@@ -153,4 +155,3 @@
     white-space: nowrap;
   }
 }
-

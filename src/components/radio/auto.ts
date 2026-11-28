@@ -1,7 +1,7 @@
-import "./style.css"
-import { registerRadio } from "./register.js"
+import './style.css';
+import { registerRadio } from './register.js';
 
-registerRadio()
+registerRadio();
 
-export * from "./index.js"
-export * from "./register.js"
+export * from './index.js';
+export * from './register.js';

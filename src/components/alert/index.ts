@@ -1,15 +1,15 @@
-import { html, nothing } from "lit"
-import { property, state } from "lit/decorators.js"
-import { LdElement } from "../../base.js"
+import { html, nothing } from 'lit';
+import { property, state } from 'lit/decorators.js';
+import { LdElement } from '../../base.js';
 
-export type AlertTheme = "info" | "success" | "warning" | "danger"
+export type AlertTheme = 'info' | 'success' | 'warning' | 'danger';
 
 const THEME_ICONS: Record<AlertTheme, string> = {
-  info: "information-fill",
-  success: "checkbox-circle-fill",
-  warning: "error-warning-fill",
-  danger: "close-circle-fill",
-}
+  info: 'information-fill',
+  success: 'checkbox-circle-fill',
+  warning: 'error-warning-fill',
+  danger: 'close-circle-fill',
+};
 
 /**
  * 警告提示组件，用于页面中常驻展示的信息反馈。
@@ -28,32 +28,32 @@ const THEME_ICONS: Record<AlertTheme, string> = {
  */
 export class LdAlert extends LdElement {
   /** 主题 */
-  @property({ type: String }) theme: AlertTheme = "info"
+  @property({ type: String }) theme: AlertTheme = 'info';
   /** 标题文案 */
-  @property({ type: String }) title = ""
+  @property({ type: String }) title = '';
   /** 是否显示前置图标 */
-  @property({ type: Boolean, attribute: "show-icon" }) showIcon = true
+  @property({ type: Boolean, attribute: 'show-icon' }) showIcon = true;
   /** 是否显示关闭按钮 */
-  @property({ type: Boolean }) closable = false
+  @property({ type: Boolean }) closable = false;
 
   /** 是否已关闭（关闭后整条隐藏） */
-  @state() private closed = false
+  @state() private closed = false;
   /** 默认插槽是否注入了描述内容 */
-  @state() private hasDescription = false
+  @state() private hasDescription = false;
 
   protected slottedContentChanged() {
-    this.hasDescription = this.slotHasContent()
+    this.hasDescription = this.slotHasContent();
   }
 
   private onClose() {
-    this.closed = true
-    this.emit("ld-close")
+    this.closed = true;
+    this.emit('ld-close');
   }
 
   render() {
-    if (this.closed) return nothing
+    if (this.closed) return nothing;
 
-    const classes = ["ld-alert", `ld-alert--${this.theme}`].join(" ")
+    const classes = ['ld-alert', `ld-alert--${this.theme}`].join(' ');
 
     return html`
       <div class=${classes} role="alert">
@@ -61,9 +61,9 @@ export class LdAlert extends LdElement {
           ${
             this.showIcon
               ? html`<ld-icon
-                class="ld-alert__icon"
-                name=${THEME_ICONS[this.theme] ?? THEME_ICONS.info}
-              ></ld-icon>`
+                  class="ld-alert__icon"
+                  name=${THEME_ICONS[this.theme] ?? THEME_ICONS.info}
+                ></ld-icon>`
               : nothing
           }
           <div class="ld-alert__content">
@@ -73,13 +73,13 @@ export class LdAlert extends LdElement {
           ${
             this.closable
               ? html`<span
-                class="ld-alert__close"
-                role="button"
-                aria-label="关闭"
-                @click=${this.onClose}
-              >
-                <ld-icon name="close-line"></ld-icon>
-              </span>`
+                  class="ld-alert__close"
+                  role="button"
+                  aria-label="关闭"
+                  @click=${this.onClose}
+                >
+                  <ld-icon name="close-line"></ld-icon>
+                </span>`
               : nothing
           }
         </div>
@@ -87,13 +87,12 @@ export class LdAlert extends LdElement {
           <slot></slot>
         </div>
       </div>
-    `
+    `;
   }
 }
 
-
 declare global {
   interface HTMLElementTagNameMap {
-    "ld-alert": LdAlert
+    'ld-alert': LdAlert;
   }
 }

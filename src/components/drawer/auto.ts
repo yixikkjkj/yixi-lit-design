@@ -1,7 +1,7 @@
-import "./style.css"
-import { registerDrawer } from "./register.js"
+import './style.css';
+import { registerDrawer } from './register.js';
 
-registerDrawer()
+registerDrawer();
 
-export * from "./index.js"
-export * from "./register.js"
+export * from './index.js';
+export * from './register.js';

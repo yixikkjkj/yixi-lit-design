@@ -22,11 +22,11 @@ TypeScript 配置指定 `useDefineForClassFields: false`，但生产 JS 由 SWC 
 
 直接加载本次生产产物的观察结果：
 
-| 操作 | 属性结果 | DOM 结果 |
-| --- | --- | --- |
-| 点击 Switch 内部 button | `checked === true` | `aria-checked` 仍为 `false`，无 `is-checked` |
-| 设置 Input 的 `value` | 新字符串已写入宿主 | 内部 input 的 value 仍为空 |
-| 设置 Drawer 的 `open = true` | `open === true` | panel 没有 `is-open` |
+| 操作                         | 属性结果           | DOM 结果                                     |
+| ---------------------------- | ------------------ | -------------------------------------------- |
+| 点击 Switch 内部 button      | `checked === true` | `aria-checked` 仍为 `false`，无 `is-checked` |
+| 设置 Input 的 `value`        | 新字符串已写入宿主 | 内部 input 的 value 仍为空                   |
+| 设置 Drawer 的 `open = true` | `open === true`    | panel 没有 `is-open`                         |
 
 这意味着示例中的抽屉打开代码本身就不能正常驱动当前构建产物。初次渲染可能看起来正常，交互后的状态更新却失效。
 

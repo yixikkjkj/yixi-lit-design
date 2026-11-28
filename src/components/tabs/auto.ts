@@ -1,7 +1,7 @@
-import "./style.css"
-import { registerTabs } from "./register.js"
+import './style.css';
+import { registerTabs } from './register.js';
 
-registerTabs()
+registerTabs();
 
-export * from "./index.js"
-export * from "./register.js"
+export * from './index.js';
+export * from './register.js';

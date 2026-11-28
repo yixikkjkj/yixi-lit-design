@@ -1,6 +1,6 @@
-import { html, nothing } from "lit"
-import { property } from "lit/decorators.js"
-import { LdElement } from "../../base.js"
+import { html, nothing } from 'lit';
+import { property } from 'lit/decorators.js';
+import { LdElement } from '../../base.js';
 
 /**
  * 徽标组件，用于展示消息数量、状态点等标记。
@@ -16,25 +16,21 @@ import { LdElement } from "../../base.js"
  */
 export class LdBadge extends LdElement {
   /** 显示值（数字或字符串） */
-  @property({ type: String }) value: string | number = ""
+  @property({ type: String }) value: string | number = '';
   /** 最大值，超过时显示 `${max}+` */
-  @property({ type: Number }) max?: number
+  @property({ type: Number }) max?: number;
   /** 只显示小红点 */
-  @property({ type: Boolean }) dot = false
+  @property({ type: Boolean }) dot = false;
   /** 是否隐藏徽标 */
-  @property({ type: Boolean }) hidden = false
+  @property({ type: Boolean }) hidden = false;
   /** 独立显示（无插槽内容时内联展示） */
-  @property({ type: Boolean }) standalone = false
+  @property({ type: Boolean }) standalone = false;
 
   private get displayValue(): string {
-    if (
-      typeof this.value === "number" &&
-      this.max !== undefined &&
-      this.value > this.max
-    ) {
-      return `${this.max}+`
+    if (typeof this.value === 'number' && this.max !== undefined && this.value > this.max) {
+      return `${this.max}+`;
     }
-    return String(this.value)
+    return String(this.value);
   }
 
   render() {
@@ -42,24 +38,23 @@ export class LdBadge extends LdElement {
       ? nothing
       : this.dot
         ? html`<span class="ld-badge__dot"></span>`
-        : this.value !== "" && this.value !== undefined
+        : this.value !== '' && this.value !== undefined
           ? html`<span class="ld-badge__content">${this.displayValue}</span>`
-          : nothing
-    const classes = ["ld-badge", this.standalone ? "ld-badge--standalone" : ""]
+          : nothing;
+    const classes = ['ld-badge', this.standalone ? 'ld-badge--standalone' : '']
       .filter(Boolean)
-      .join(" ")
+      .join(' ');
     return html`
       <span class=${classes}>
         <slot></slot>
         ${badge}
       </span>
-    `
+    `;
   }
 }
 
-
 declare global {
   interface HTMLElementTagNameMap {
-    "ld-badge": LdBadge
+    'ld-badge': LdBadge;
   }
 }

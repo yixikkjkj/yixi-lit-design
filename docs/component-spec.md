@@ -33,7 +33,27 @@
 - **插槽**：默认插槽放主体内容；命名插槽在 JSDoc 中用 `@slot 名称 - 说明` 标注。使用方按 Shadow DOM 习惯写 `slot="名称"` 即可，投影由基类完成，组件内不要自己搬节点。插槽相关状态见「技术约定 · 插槽机制」。
 - 每个组件类必须有 JSDoc：一句话描述 + `@slot`/`@fires` + `@example` html 用法示例。
 - 图标一律使用 `<ld-icon name="..."></ld-icon>`（Remix Icon 名称，不带 `ri-` 前缀），禁止内联 SVG。
-- 弹出层（下拉、提示等）优先渲染在组件内部并绝对定位，宿主设置 `position: relative` 或弹层 `position: fixed/absolute`；z-index 使用令牌 `--ld-z-popup` 等。
+- 弹出层（下拉、提示等）优先渲染在组件内部；z-index 使用令牌 `--ld-z-popup` 等。
+- **会被裁剪的场景用 `src/popup.ts`**：绝对定位的弹层会被最近的 `overflow: hidden/auto` 祖先裁掉（表格、卡片、滚动容器里很常见）。需要时在打开后调用 `positionPopup({ trigger, panel })`，它会把面板改成 `position: fixed` 按视口坐标摆放，并做上下翻转与视口边界收敛；关闭时调用 `resetPopup(panel)` 清掉内联样式。参考 `LdSelect`。
+- **反色浮层用 `--ld-tooltip-bg` / `--ld-tooltip-text`**：不要拿 `--ld-text-primary` 当背景色，它在深色主题下是浅色，会变成白底白字。
+- 表单类组件参与原生表单的方式见下节。
+
+## 表单类组件的约定
+
+三种参与原生表单的方式，按组件形态选择：
+
+| 形态                        | 做法                                                                      | 例子                                                      |
+| --------------------------- | ------------------------------------------------------------------------- | --------------------------------------------------------- |
+| 内部有原生输入控件          | 直接把 `name` / `form` / `required` 透传给内部控件                        | `ld-input`、`ld-textarea`                                 |
+| 整体是一个可勾选/可选中控件 | 渲染真实 `<input type="checkbox                                           | radio">`（`appearance: none` 后自绘），视觉用相邻元素呈现 | `ld-checkbox`、`ld-radio` |
+| 没有原生控件可借            | `static formAssociated = true` + `src/form.ts` 的 `FormAssociated` 辅助类 | `ld-switch`、`ld-select`、`ld-date-picker`                |
+
+必须同时处理：
+
+- **`form.reset()`**：原生 reset 会直接清空内部控件，但组件状态不会跟着变，而 lit 在绑定值未变时会跳过 DOM 更新，导致两者永久不一致。要在 `reset` 监听里显式回写，且**必须推到 `queueMicrotask`**——浏览器是先重置控件、再派发 reset 事件，同步写回会被后续流程覆盖。
+- **同名控件只提交一个值**：`ld-radio-group` 要给所有子项下发同一个原生 `name`，否则 FormData 里会出现多条。
+- **组禁用不覆盖子项自身禁用**：用单独字段（`inheritedDisabled`）区分，组重新启用后子项的 `disabled` 要原样保留。
+- **回车去重**：`keydown` 的 Enter 与浏览器随后派发的原生 `change` 都会到达，按「上次已派发的值相同则跳过」去重；用户再输入时要清掉记录，否则真实改动会被误吞。
 
 ## 代码结构
 

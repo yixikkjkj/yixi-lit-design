@@ -1,10 +1,10 @@
-import { html, nothing } from "lit"
-import { property } from "lit/decorators.js"
-import { LdElement } from "../../base.js"
+import { html, nothing } from 'lit';
+import { property } from 'lit/decorators.js';
+import { LdElement } from '../../base.js';
 
-export type TagVariant = "" | "primary" | "success" | "warning" | "danger"
-export type TagTheme = "light" | "dark" | "outline"
-export type TagSize = "s" | "m" | "l"
+export type TagVariant = '' | 'primary' | 'success' | 'warning' | 'danger';
+export type TagTheme = 'light' | 'dark' | 'outline';
+export type TagSize = 's' | 'm' | 'l';
 
 /**
  * 标签组件，用于标记和分类。
@@ -21,46 +21,47 @@ export type TagSize = "s" | "m" | "l"
  */
 export class LdTag extends LdElement {
   /** 类型 */
-  @property({ type: String }) variant: TagVariant = ""
+  @property({ type: String }) variant: TagVariant = '';
   /** 主题 */
-  @property({ type: String }) theme: TagTheme = "light"
+  @property({ type: String }) theme: TagTheme = 'light';
   /** 尺寸 */
-  @property({ type: String }) size: TagSize = "m"
+  @property({ type: String }) size: TagSize = 'm';
   /** 是否可关闭 */
-  @property({ type: Boolean }) closable = false
+  @property({ type: Boolean }) closable = false;
 
   private onClose(e: Event) {
-    e.stopPropagation()
-    this.emit("ld-close")
-    this.remove()
+    e.stopPropagation();
+    this.emit('ld-close');
+    this.remove();
   }
 
   render() {
     const classes = [
-      "ld-tag",
-      this.variant ? `ld-tag--${this.variant}` : "",
+      'ld-tag',
+      this.variant ? `ld-tag--${this.variant}` : '',
       `ld-tag--${this.theme}`,
-      this.size !== "m" ? `ld-tag--${this.size}` : "",
-      this.closable ? "is-closable" : "",
+      this.size !== 'm' ? `ld-tag--${this.size}` : '',
+      this.closable ? 'is-closable' : '',
     ]
       .filter(Boolean)
-      .join(" ")
+      .join(' ');
     return html`
       <span class=${classes}>
         <slot></slot>
         ${
           this.closable
-            ? html`<span class="ld-tag__close" @click=${this.onClose}><ld-icon name="close-line"></ld-icon></span>`
+            ? html`<span class="ld-tag__close" @click=${this.onClose}
+                ><ld-icon name="close-line"></ld-icon
+              ></span>`
             : nothing
         }
       </span>
-    `
+    `;
   }
 }
 
-
 declare global {
   interface HTMLElementTagNameMap {
-    "ld-tag": LdTag
+    'ld-tag': LdTag;
   }
 }
