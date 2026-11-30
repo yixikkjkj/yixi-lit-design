@@ -19,6 +19,11 @@
   - 需要依据插槽内容派生状态的组件，覆写基类的 `slottedContentChanged()`。它会在每次内容变化后的渲染**之前**调用，因此状态能直接反映在输出里；在里面赋值 `@state` 不会额外触发一轮渲染。
   - 因为内容会被搬进插槽，宿主与内容之间多了一层 `<slot>`，CSS 里请用后代选择器（`.ld-steps--horizontal ld-step`）而不是直接子选择器（`.ld-steps--horizontal > ld-step`）。
   - **不要缓存依赖兄弟顺序的信息**（如“我是第几项”）。节点会被搬进插槽，缓存会在搬移和列表变化后过期；应在使用时按当前顺序实时计算，参见 `LdCollapseItem.effectiveName`。
+  - **插槽的语义是「命名锚点」，不是「必填占位」**。三条推论：
+    - **按名字匹配，不按位置**。使用方写 `slot="footer"`，模板里就必须有 `<slot name="footer">`；对不上任何插槽名的节点不会被搬走，会留在宿主里、渲染在模板输出**之前**，看起来像“内容跑到卡片外面了”。
+    - **它是可选的**。一个锚点都没挂时组件必须照常工作：用 `slotHasContent(name?)` 派生状态（`?hidden`、`hasFooter`、`hasDescription`、`hasContent`），不要假设使用方一定会填。参见 `LdDialog` / `LdDrawer` / `LdAlert` / `LdLoading`。
+    - **它是可被消费的**。因为节点真的搬进了 `<slot>`，组件既能用 `slotHasContent()` 改变自身形态（`LdLoading` 有内容才走遮挡模式），也能用 CSS 命中内容（`alert.css` 的 `.ld-alert__content slot > *`）。这两点在 Shadow DOM 的 `::slotted()` 下反而做不到。
+  - **纯 lit-html 渲染不需要插槽**：没有自定义元素宿主时，`<slot>` 既不会被投影也不会被基类搬运，写它等于写了一个 `display: contents` 的空元素。插槽只在“使用方在自己的 HTML 里写 `slot="xxx"`”这一形态下有意义。
 
 - 组件标签名：`ld-` 前缀小写短横线命名（如 `ld-date-picker`）。
 - 注册方式：`index.ts` 仅导出组件类 / API，不在模块顶层注册。`register.ts` 导出 `registerXxx()`，在函数内部调用 `define('ld-xxx', LdXxx)`（来自 `src/base.ts`，幂等），并先调用内部依赖组件的注册函数。组合组件在同一注册函数内注册全部相关标签。
@@ -35,6 +40,11 @@
 - 图标一律使用 `<ld-icon name="..."></ld-icon>`（Remix Icon 名称，不带 `ri-` 前缀），禁止内联 SVG。
 - 弹出层（下拉、提示等）优先渲染在组件内部；z-index 使用令牌 `--ld-z-popup` 等。
 - **会被裁剪的场景用 `src/popup.ts`**：绝对定位的弹层会被最近的 `overflow: hidden/auto` 祖先裁掉（表格、卡片、滚动容器里很常见）。需要时在打开后调用 `positionPopup({ trigger, panel })`，它会把面板改成 `position: fixed` 按视口坐标摆放，并做上下翻转与视口边界收敛；关闭时调用 `resetPopup(panel)` 清掉内联样式。参考 `LdSelect`。
+  - 默认 `matchWidth: true`（与触发元素等宽，`ld-select` 的既有契约）。**不需要等宽时显式传 `matchWidth: false`**，此时不写内联宽度，由面板自身 CSS 决定（如 `width: max-content`），函数只负责把它夹进视口。
+  - `align: 'start' | 'end'` 控制贴哪一边；`constrainHeight: true` 会把面板压到当前方向的可用空间并写 `max-height`（面板要自己能滚动）；`viewportPadding` 默认 8。
+  - 锚点不一定是元素：**光标位置、某个不便于当触发元素的框，用 `anchorRect`**（`{ top, bottom, left, right, width, height }`）。两者都不给会抛 `TypeError`。
+  - 函数会写 `data-ld-placement="top|bottom"` 与 `data-ld-align` 到面板上，CSS 可用它们做动画与箭头方向；`resetPopup` 会一并删掉。
+  - **祖先元素上的 `transform` / `filter` / `contain: paint` 会成为 `fixed` 后代的包含块**，让 `position: fixed` 相对它而不是视口定位。弹层组件的宿主不要加 `transform`；需要居中请用 `margin` / `inset`，不要用 `translate`。
 - **反色浮层用 `--ld-tooltip-bg` / `--ld-tooltip-text`**：不要拿 `--ld-text-primary` 当背景色，它在深色主题下是浅色，会变成白底白字。
 - 表单类组件参与原生表单的方式见下节。
 
